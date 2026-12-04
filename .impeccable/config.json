@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-04T03:03:27.668Z",
+        "reason": "Inter solo en texto/UI; la voz display es Unbounded. Revisión Opus con craft-floor: Inter-as-display es lo vedado, no Inter en cuerpo (72 KB, subset latin 400/500/600)"
+      }
+    ]
+  }
+}
