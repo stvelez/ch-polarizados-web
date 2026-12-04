@@ -1,0 +1,190 @@
+---
+import CtaWhatsApp from './CtaWhatsApp.astro';
+
+// Proceso: 5 pasos (copy existente de HowWeWork)
+const steps = [
+  {
+    title: 'Contáctanos',
+    description:
+      'Escríbenos por WhatsApp o llámanos. Cuéntanos qué necesitas y te respondemos al instante.',
+  },
+  {
+    title: 'Asesoría y cotización',
+    description:
+      'Un experto te guía para elegir el material o sistema ideal para tu vehículo y presupuesto. Sin costos ocultos.',
+  },
+  {
+    title: 'Agendamos la cita',
+    description:
+      'Programamos la instalación en el horario que mejor te convenga. Respetamos tu tiempo.',
+  },
+  {
+    title: 'Instalación profesional',
+    description:
+      'Nuestros técnicos realizan el trabajo con precisión. Materiales premium, acabados perfectos.',
+  },
+  {
+    title: '¡Listo! Con garantía',
+    description:
+      'Entregamos tu vehículo impecable y con garantía por escrito. Soporte post-servicio incluido.',
+  },
+];
+
+// Razones: copy existente de WhyUs
+const reasons = [
+  {
+    title: '+10 años de experiencia',
+    description:
+      'Más de una década especializados en polarizado y audio automotriz en Medellín, con miles de vehículos intervenidos.',
+  },
+  {
+    title: 'Materiales certificados',
+    description:
+      'Solo usamos películas y materiales de marcas reconocidas con certificación de calidad y respaldo de garantía.',
+  },
+  {
+    title: 'Técnicos especializados',
+    description:
+      'Nuestro equipo está capacitado y actualizado en las últimas técnicas de instalación para garantizar un acabado perfecto.',
+  },
+  {
+    title: 'Garantía por escrito',
+    description:
+      'Todos nuestros servicios cuentan con garantía escrita. Tu tranquilidad es nuestra prioridad.',
+  },
+  {
+    title: 'Asesoría personalizada',
+    description:
+      'Te orientamos para elegir la solución ideal según tu vehículo, necesidades y presupuesto. Sin presión.',
+  },
+  {
+    title: 'Ubicación central',
+    description:
+      'Taller propio en el Barrio Caribe, Medellín. Fácil acceso y parqueadero disponible para tu comodidad.',
+  },
+];
+---
+
+<section class="chapter chapter--alt py-20 lg:py-28" aria-labelledby="asi-heading">
+  <div class="section-container">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-16">
+      <!-- Izquierda: sticky en escritorio -->
+      <div class="lg:col-span-5 mb-14 lg:mb-0">
+        <div class="lg:sticky lg:top-32" data-reveal>
+          <h2 id="asi-heading" class="section-title mb-6 text-[clamp(1.6rem,3.2vw,2.75rem)] [overflow-wrap:anywhere]">
+            La diferencia está en <em>los detalles</em>
+          </h2>
+          <p class="section-desc mx-0 mb-8">
+            En CH Polarizados no solo instalamos una película o un parlante. Analizamos tu vehículo,
+            entendemos lo que necesitas y garantizamos un trabajo impecable desde el primer día.
+          </p>
+          <CtaWhatsApp
+            label="Habla con un asesor"
+            message="Hola, quiero agendar un servicio"
+            size="lg"
+          />
+        </div>
+      </div>
+
+      <!-- Derecha: línea de tiempo + razones -->
+      <div class="lg:col-span-7">
+        <div class="timeline relative">
+          <!-- Pista + línea roja que se dibuja con el scroll -->
+          <div
+            class="absolute top-2 bottom-2 left-[0.9375rem] w-px -translate-x-1/2 bg-brand-border"
+            aria-hidden="true"
+          >
+            <div
+              class="timeline-progress absolute inset-0 origin-top bg-brand-red shadow-[0_0_12px_rgba(197,0,44,0.6)]"
+            >
+            </div>
+          </div>
+
+          <ol class="relative list-none p-0 m-0 space-y-9">
+            {
+              steps.map(({ title, description }, i) => (
+                <li class="timeline-step grid grid-cols-[1.875rem_1fr] gap-x-6" data-reveal>
+                  <span class="timeline-node relative z-10 grid place-items-center w-[1.875rem] h-[1.875rem] rounded-full bg-brand-black border border-brand-border text-brand-subtle font-numeric text-xs transition-[border-color,color,background-color] duration-500 ease-out-expo [.is-active_&]:border-brand-red [.is-active_&]:text-white [.is-active_&]:bg-brand-red">
+                    {i + 1}
+                  </span>
+                  <div class="-mt-0.5">
+                    <h3 class="font-display font-light uppercase tracking-[0.12em] text-white text-base lg:text-lg mb-1.5">
+                      {title}
+                    </h3>
+                    <p class="text-brand-muted text-sm lg:text-base leading-relaxed max-w-xl [text-wrap:pretty]">
+                      {description}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <!-- Razones: lista numerada compacta en dos columnas -->
+        <div class="mt-16 pt-10 border-t border-brand-border" data-reveal>
+          <h3 class="font-sans font-semibold text-base text-white mb-8">¿Por qué elegirnos?</h3>
+          <ol class="list-none p-0 m-0 grid sm:grid-cols-2 gap-x-10 gap-y-7">
+            {
+              reasons.map(({ title, description }, i) => (
+                <li class="flex gap-4">
+                  <span
+                    class="font-numeric text-brand-red-text text-sm pt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h4 class="text-white text-sm font-semibold mb-1">{title}</h4>
+                    <p class="text-brand-muted text-sm leading-relaxed [text-wrap:pretty]">{description}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from '../scripts/motion';
+
+  const contenedor = document.querySelector<HTMLElement>('.timeline');
+  const progreso = contenedor?.querySelector<HTMLElement>('.timeline-progress');
+  const pasos = contenedor?.querySelectorAll<HTMLElement>('.timeline-step');
+
+  if (contenedor && progreso && pasos) {
+    const mm = gsap.matchMedia();
+
+    // Movimiento normal: la línea roja se dibuja con el scroll (scrub)
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        progreso,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: contenedor, start: 'top 60%', end: 'bottom 60%', scrub: true },
+        }
+      );
+
+      // Cada paso se enciende cuando la línea lo alcanza
+      pasos.forEach((paso) => {
+        ScrollTrigger.create({
+          trigger: paso,
+          start: 'top 60%',
+          onEnter: () => paso.classList.add('is-active'),
+          onLeaveBack: () => paso.classList.remove('is-active'),
+        });
+      });
+    });
+
+    // Reduced motion: línea completa y pasos activos
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      gsap.set(progreso, { scaleY: 1 });
+      pasos.forEach((paso) => paso.classList.add('is-active'));
+    });
+  }
+</script>

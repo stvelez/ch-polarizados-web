@@ -1,0 +1,106 @@
+---
+// Franja de estadísticas en bucle. Sin props (contrato con el Hero / index.astro).
+const stats = [
+  { value: '+5.000', label: 'Clientes felices' },
+  { value: '10+', label: 'Años de experiencia' },
+  { value: '5 años', label: 'De garantía en polarizado' },
+  { value: '5★', label: 'Calificación de clientes' },
+];
+
+// 4 copias: solo la primera es legible por lectores de pantalla; el resto es relleno del bucle
+const copias = [0, 1, 2, 3];
+---
+
+<section class="stats-marquee relative overflow-hidden" aria-label="CH Polarizados en cifras">
+  <div class="marquee-mask">
+    <div class="marquee-track flex w-max">
+      {
+        copias.map((c) => (
+          <ul
+            class:list={['marquee-group flex shrink-0 items-center list-none m-0 p-0', c > 0 && 'is-clone']}
+            aria-hidden={c > 0 ? 'true' : undefined}
+          >
+            {stats.map(({ value, label }) => (
+              <li class="flex items-center gap-4 px-7 sm:px-10">
+                <span class="stat-value whitespace-nowrap">{value}</span>
+                <span class="stat-label">{label}</span>
+                <span class="stat-dot ml-4 sm:ml-8 w-1.5 h-1.5 rotate-45 bg-brand-red shrink-0" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fondo transparente → negro con filete rojo fino arriba; solo asoma la mitad superior bajo el hero */
+  .stats-marquee {
+    background: linear-gradient(to bottom, transparent, #0a0a0a 70%);
+    padding: 1.4rem 0 1.75rem;
+  }
+  .stats-marquee::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(197, 0, 44, 0.7) 50%, transparent);
+    pointer-events: none;
+  }
+  /* Bordes difuminados con máscara (no degradado de texto) */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .stat-value {
+    font-family: Unbounded, Montserrat, system-ui, sans-serif;
+    font-weight: 300;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .stat-label {
+    max-width: 9rem;
+    font-family: Unbounded, Montserrat, system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #a1a1aa;
+  }
+  .marquee-track {
+    animation: marquee-scroll 40s linear infinite;
+  }
+  /* Pausa al pasar el cursor o al enfocar dentro */
+  .stats-marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Sin movimiento: franja estática, centrada y sin copias */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+    }
+    .marquee-group.is-clone {
+      display: none;
+    }
+    .marquee-group {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>

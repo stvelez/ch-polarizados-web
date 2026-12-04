@@ -1,9 +1,10 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/Hero.astro';
+import StatsMarquee from '@/components/StatsMarquee.astro';
+import { heroChapters, heroSrcset } from '@/data/chapters';
 import Services from '@/components/Services.astro';
-import WhyUs from '@/components/WhyUs.astro';
-import HowWeWork from '@/components/HowWeWork.astro';
+import AsiTrabajamos from '@/components/AsiTrabajamos.astro';
 import Gallery from '@/components/Gallery.astro';
 import Testimonials from '@/components/Testimonials.astro';
 import FAQ from '@/components/FAQ.astro';
@@ -104,19 +105,21 @@ const homeSchema = {
   canonical="/"
   schema={homeSchema}
 >
-  <!-- Hero -->
-  <Hero
-    badge="Medellín · Barrio Caribe"
-    title="Polarizado y Sonido"
-    subtitle="Profesional para tu Vehículo"
-    description="En CH Polarizados transformamos tu vehículo con los mejores materiales del mercado. Polarizado nanocerámica, HD, películas de seguridad y sistemas de audio de alta calidad en Medellín."
-    image="/images/gallery/polarizado-nissan-frontier-01.jpg"
-    stats={[
-      { value: '10+', label: 'Años de experiencia' },
-      { value: '5K+', label: 'Vehículos atendidos' },
-      { value: '5★',  label: 'Calificación clientes' },
-    ]}
+  <!-- Preload del LCP: fondo del primer capítulo -->
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset={heroSrcset(heroChapters[0].imagen!, 'avif')}
+    imagesizes="100vw"
+    fetchpriority="high"
   />
+  <!-- Hero: carrusel autónomo de 100svh (sin pin); la franja de cifras asoma al pie -->
+  <Hero />
+
+  <!-- Cifras -->
+  <StatsMarquee />
 
   <!-- Servicios -->
   <Services
@@ -125,21 +128,18 @@ const homeSchema = {
     services={services}
   />
 
-  <!-- ¿Por qué elegirnos? -->
-  <WhyUs />
-
-  <!-- Cómo trabajamos -->
-  <HowWeWork />
-
   <!-- Galería -->
   <Gallery
     title="Galería de Trabajos"
     subtitle="Resultados reales de nuestros clientes en Medellín"
-    items={galleryItems}
+    items={galleryItems.filter((i) => !i.src.includes('frontier-03'))}
   />
 
   <!-- Testimonios -->
   <Testimonials testimonials={testimonials} />
+
+  <!-- Así trabajamos (proceso + razones) -->
+  <AsiTrabajamos />
 
   <!-- FAQ -->
   <FAQ

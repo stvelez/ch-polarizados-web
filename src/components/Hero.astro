@@ -1,171 +1,1070 @@
 ---
+// Hero de portada: carrusel autónomo de 5 capítulos en un solo viewport.
+// Sin pin ni scroll-jacking: el scroll baja normalmente a la siguiente sección
+// (que asoma al pie). Autoplay pausable, pestañas, prev/next, swipe y teclado.
+import '@fontsource/unbounded/latin-300.css';
+import { heroChapters, heroSrcset, type HeroChapter } from '@/data/chapters';
+
 interface Props {
-  title: string;
-  subtitle: string;
-  description: string;
-  ctaLabel?: string;
-  ctaHref?: string;
-  badge?: string;
-  image?: string;
-  stats?: { value: string; label: string }[];
+  chapters?: HeroChapter[];
+  eyebrow?: string;
+  telefono?: string;
 }
 
 const {
-  title,
-  subtitle,
-  description,
-  ctaLabel  = 'Cotizar ahora',
-  ctaHref   = `https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20un%20servicio`,
-  badge,
-  image,
-  stats,
+  chapters = heroChapters,
+  eyebrow = 'CH Polarizados · Medellín',
+  telefono = '573054001112',
 } = Astro.props;
+
+const total = chapters.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+const waHref = (c: HeroChapter) =>
+  `https://wa.me/${telefono}?text=${encodeURIComponent(`Hola, quiero cotizar ${c.cotizar}`)}`;
+
+// Alturas deterministas de las barras del ecualizador (capítulo Sonido)
+const barras = Array.from({ length: 56 }, (_, i) => {
+  const h = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21 + 1));
+  return { h: Math.round(h * 100), d: -((i * 0.137) % 1.6), t: 0.9 + (i % 5) * 0.17 };
+});
 ---
 
-<section class="relative min-h-[90vh] flex items-center overflow-hidden" aria-label="Sección principal">
-  <!-- Fondo con imagen real + overlay -->
-  <div class="absolute inset-0 z-0">
-    {image ? (
-      <img
-        src={image}
-        alt="CH Polarizados Medellín"
-        class="w-full h-full object-cover object-center"
-        loading="eager"
-        fetchpriority="high"
-      />
-    ) : (
-      <div class="w-full h-full bg-gradient-to-br from-brand-black via-zinc-900 to-brand-black"></div>
-    )}
-    <!-- Overlay base oscuro para legibilidad en móvil -->
-    <div class="absolute inset-0 bg-brand-black/75"></div>
-    <!-- Overlay gradiente desktop: más oscuro a la izquierda -->
-    <div class="absolute inset-0 bg-gradient-to-r from-brand-black/90 via-brand-black/60 to-transparent"></div>
-    <!-- Patrón de cuadrícula -->
-    <div
-      class="absolute inset-0 opacity-[0.07]"
-      style="background-image: linear-gradient(rgba(197,0,44,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(197,0,44,0.4) 1px, transparent 1px); background-size: 60px 60px;"
-    ></div>
-    <!-- Glow rojo detrás del contenido izquierdo -->
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute top-1/3 left-0 w-[500px] h-[400px] bg-brand-red/8 rounded-full blur-[120px] -translate-x-1/4"></div>
-    </div>
-  </div>
+<section
+  class="hero"
+  data-hero
+  aria-roledescription="carrusel"
+  aria-label="Servicios de CH Polarizados"
+>
+  <div class="hero-slides" data-slides>
+    {
+      chapters.map((c, i) => (
+        <article
+          class="hero-chap"
+          id={`hero-${c.id}`}
+          data-chap
+          data-active={i === 0 ? 'true' : 'false'}
+          role="tabpanel"
+          aria-roledescription="diapositiva"
+          aria-labelledby={`hero-tab-${c.id}`}
+        >
+          <div class="hero-bg" data-bg>
+            {c.fondo === 'imagen' && c.imagen && (
+              <picture>
+                <source type="image/avif" srcset={heroSrcset(c.imagen, 'avif')} sizes="100vw" />
+                <source type="image/webp" srcset={heroSrcset(c.imagen, 'webp')} sizes="100vw" />
+                <img
+                  src={`${c.imagen}-1600.webp`}
+                  alt=""
+                  width="1600"
+                  height="900"
+                  sizes="100vw"
+                  class="hero-img"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding={i === 0 ? 'sync' : 'async'}
+                  fetchpriority={i === 0 ? 'high' : 'auto'}
+                />
+              </picture>
+            )}
 
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
-    <div class="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
-
-      <!-- Columna izquierda: contenido -->
-      <div>
-        <!-- Badge -->
-        {badge && (
-          <div class="inline-flex items-center gap-2 bg-brand-red/10 border border-brand-red/30 rounded-full px-4 py-1.5 mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-red animate-pulse"></span>
-            <span class="text-brand-red text-xs font-semibold uppercase tracking-widest">{badge}</span>
-          </div>
-        )}
-
-        <!-- Título -->
-        <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white leading-[1.05] mb-4">
-          {title}
-          <span class="text-brand-red block">{subtitle}</span>
-        </h1>
-
-        <!-- Descripción -->
-        <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-          {description}
-        </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a
-            href={ctaHref}
-            target={ctaHref.startsWith('http') ? '_blank' : '_self'}
-            rel={ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-            class="inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-all duration-200 hover:scale-105 active:scale-100 shadow-lg shadow-brand-red/20"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-            {ctaLabel}
-          </a>
-          <a
-            href="tel:+573054001112"
-            class="inline-flex items-center justify-center gap-2 border border-brand-border hover:border-gray-500 text-gray-300 hover:text-white font-medium text-sm px-6 py-3.5 rounded-xl transition-all duration-200"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-            </svg>
-            305 400 1112
-          </a>
-        </div>
-
-        <!-- Stats -->
-        {stats && stats.length > 0 && (
-          <div class="mt-10 pt-10 border-t border-brand-border flex flex-wrap gap-8">
-            {stats.map(({ value, label }) => (
-              <div>
-                <div class="font-display font-black text-3xl text-brand-red">{value}</div>
-                <div class="text-gray-400 text-sm mt-0.5">{label}</div>
+            {c.fondo === 'ondas' && (
+              <div class="hero-carbon" aria-hidden="true">
+                <div class="hero-glow" />
+                <div class="hero-eq">
+                  {barras.map((b) => (
+                    <span style={`--h:${b.h}%;--d:${b.d}s;--t:${b.t}s`} />
+                  ))}
+                </div>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            )}
 
-      <!-- Columna derecha: tarjetas flotantes (solo desktop) -->
-      <div class="hidden lg:flex flex-col items-end gap-4 pr-4">
-        <!-- Tarjeta: garantía -->
-        <div class="bg-brand-black/70 backdrop-blur-md border border-brand-border rounded-2xl px-5 py-4 flex items-center gap-4 w-64 shadow-xl">
-          <div class="w-10 h-10 rounded-xl bg-brand-red/15 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-white text-sm font-bold">Garantía hasta 5 años</p>
-            <p class="text-gray-400 text-xs">Nanocerámica Premium</p>
-          </div>
-        </div>
+            {c.fondo === 'visor' && (
+              <div class="hero-carbon" aria-hidden="true">
+                <div class="hero-glow hero-glow--alt" />
+                <div class="hero-radar">
+                  <i />
+                  <i />
+                  <i />
+                  <b />
+                </div>
+                <div class="hero-viewfinder">
+                  <span class="c c1" />
+                  <span class="c c2" />
+                  <span class="c c3" />
+                  <span class="c c4" />
+                  <span class="hero-rec">
+                    <em />
+                    REC
+                  </span>
+                  <span class="hero-cross" />
+                </div>
+              </div>
+            )}
 
-        <!-- Tarjeta: bloqueo UV -->
-        <div class="bg-brand-black/70 backdrop-blur-md border border-brand-border rounded-2xl px-5 py-4 flex items-center gap-4 w-64 shadow-xl">
-          <div class="w-10 h-10 rounded-xl bg-brand-red/15 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13l-.87.5M4.21 17.5l-.87.5M20.66 17.5l-.87-.5M4.21 6.5l-.87-.5M21 12h-1M4 12H3m15.36-6.36l-.7.7M6.34 17.66l-.7.7M17.66 17.66l-.7-.7M6.34 6.34l-.7-.7"/>
-            </svg>
+            {c.video && (
+              <video
+                class="hero-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                disablepictureinpicture
+                data-video
+                data-poster={c.video.poster}
+                data-mp4={c.video.mp4}
+                data-webm={c.video.webm}
+                aria-hidden="true"
+                tabindex="-1"
+              />
+            )}
           </div>
-          <div>
-            <p class="text-white text-sm font-bold">Bloqueo UV 99%</p>
-            <p class="text-gray-400 text-xs">Protege interior y pasajeros</p>
-          </div>
-        </div>
+          <div class="hero-scrim" aria-hidden="true" />
 
-        <!-- Tarjeta: calificación -->
-        <div class="bg-brand-black/70 backdrop-blur-md border border-brand-border rounded-2xl px-5 py-4 flex items-center gap-4 w-64 shadow-xl">
-          <div class="w-10 h-10 rounded-xl bg-brand-red/15 flex items-center justify-center shrink-0 text-brand-red text-lg font-black">5</div>
-          <div>
-            <div class="flex gap-0.5 mb-0.5">
-              {[1,2,3,4,5].map(() => (
-                <svg class="w-3.5 h-3.5 text-brand-red fill-brand-red" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          <div class="hero-content" data-content>
+            <p class="hero-num" aria-hidden="true">
+              {pad(i + 1)} / {pad(total)}
+            </p>
+            <h2 class="hero-title" data-title>
+              {c.titulo}
+            </h2>
+            <p class="hero-sub" data-item>
+              {c.subtitulo}
+            </p>
+            <div class="hero-actions" data-item>
+              <a
+                class="hero-btn hero-btn--wa"
+                href={waHref(c)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Cotizar ${c.titulo.toLowerCase()} por WhatsApp (se abre en una pestaña nueva)`}
+              >
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                 </svg>
-              ))}
+                Cotizar por WhatsApp
+              </a>
+              <a class="hero-btn hero-btn--ghost" href={c.href}>
+                Ver {c.titulo.toLowerCase()}
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 12h15m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </div>
-            <p class="text-white text-sm font-bold">+5.000 clientes felices</p>
-            <p class="text-gray-400 text-xs">Medellín y área metropolitana</p>
           </div>
-        </div>
-      </div>
+        </article>
+      ))
+    }
+    <div class="hero-sweep" data-sweep aria-hidden="true"></div>
+  </div>
 
+  {/* ── Capa fija: H1 de marca ── */}
+  <div class="hero-top">
+    <h1 class="hero-eyebrow">{eyebrow}</h1>
+  </div>
+
+  {/* ── Barra inferior: controles + pestañas de servicios + ancla ── */}
+  <div class="hero-bar" data-bar>
+    <div class="hero-controls">
+      <button type="button" class="hero-ctrl" data-prev aria-label="Servicio anterior">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <p class="hero-counter" aria-hidden="true">
+        <span class="hero-counter-cur" data-current>01</span>
+        <span class="hero-counter-tot">/ {pad(total)}</span>
+      </p>
+      <button type="button" class="hero-ctrl" data-next aria-label="Servicio siguiente">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="hero-ctrl hero-ctrl--play"
+        data-toggle
+        aria-label="Pausar rotación automática"
+        data-state="playing"
+      >
+        <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+          <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+        </svg>
+        <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"></path>
+        </svg>
+      </button>
     </div>
+
+    <div class="hero-tabs" role="tablist" aria-label="Servicios" data-tablist>
+      {
+        chapters.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="hero-tab"
+            id={`hero-tab-${c.id}`}
+            data-tab
+            aria-controls={`hero-${c.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <span class="hero-tab-bar" aria-hidden="true">
+              <span class="hero-tab-fill" data-fill />
+            </span>
+            <span class="hero-tab-num" aria-hidden="true">
+              {pad(i + 1)}
+            </span>
+            <span class="hero-tab-label">{c.titulo}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <a href="#servicios" class="hero-all" data-all>
+      <span><span class="hero-all-pre">Todos los </span>servicios</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 4v15m-5-5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
   </div>
 
-  <!-- Scroll indicator -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce-slow hidden md:flex flex-col items-center gap-1">
-    <span class="text-gray-500 text-xs">Scroll</span>
-    <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-    </svg>
-  </div>
+  <p class="sr-only" aria-live="off" aria-atomic="true" data-live></p>
 </section>
+
+<script>
+  import { gsap, ScrollTrigger, initMotion, lenis } from '../scripts/motion';
+
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) iniciar(root);
+
+  function iniciar(root: HTMLElement) {
+    initMotion();
+
+    const DURACION = 7; // segundos por capítulo en autoplay
+    const chaps = Array.from(root.querySelectorAll<HTMLElement>('[data-chap]'));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+    const fills = tabs.map((t) => t.querySelector<HTMLElement>('[data-fill]')!);
+    const tablist = root.querySelector<HTMLElement>('[data-tablist]')!;
+    const slides = root.querySelector<HTMLElement>('[data-slides]')!;
+    const sweep = root.querySelector<HTMLElement>('[data-sweep]')!;
+    const cur = root.querySelector<HTMLElement>('[data-current]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const btnToggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const vids = chaps.map((c) => c.querySelector<HTMLVideoElement>('[data-video]'));
+    const total = chaps.length;
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const conn = (navigator as any).connection;
+    const sinVideo = () =>
+      mqReduce.matches || conn?.saveData === true || /(^|-)2g$/.test(conn?.effectiveType ?? '');
+
+    let activo = 0;
+    let tl: gsap.core.Timeline | null = null;
+    let progreso: gsap.core.Tween | null = null;
+    // Motivos de pausa: si el set está vacío, el autoplay corre
+    const pausas = new Set<string>();
+    if (mqReduce.matches) pausas.add('usuario'); // sin autoplay con reduced-motion
+
+    // ── Video: solo el capítulo activo, y solo si se permite ─────────────
+    const gestionarVideos = () => {
+      const visible = !pausas.has('fuera') && !pausas.has('oculto');
+      vids.forEach((v, i) => {
+        if (!v) return;
+        if (i === activo && visible && !sinVideo()) {
+          if (!v.querySelector('source')) {
+            if (v.dataset.poster) v.poster = v.dataset.poster;
+            if (v.dataset.webm) v.insertAdjacentHTML('beforeend', `<source src="${v.dataset.webm}" type="video/webm">`);
+            if (v.dataset.mp4) v.insertAdjacentHTML('beforeend', `<source src="${v.dataset.mp4}" type="video/mp4">`);
+            v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true });
+            v.load();
+          }
+          v.play().catch(() => {});
+        } else if (!v.paused) v.pause();
+      });
+    };
+
+    // ── Autoplay con progreso visible en la pestaña activa ───────────────
+    const iniciarProgreso = () => {
+      progreso?.kill();
+      fills.forEach((f, i) => gsap.set(f, { scaleX: i < activo ? 1 : 0 }));
+      progreso = gsap.fromTo(
+        fills[activo],
+        { scaleX: 0 },
+        { scaleX: 1, duration: DURACION, ease: 'none', paused: pausas.size > 0, onComplete: () => ir(activo + 1) }
+      );
+    };
+    const actualizarPausa = () => {
+      const corriendo = pausas.size === 0;
+      if (progreso) corriendo ? progreso.resume() : progreso.pause();
+      // Anuncios solo cuando no rota sola (patrón WAI de carrusel)
+      live.setAttribute('aria-live', corriendo ? 'off' : 'polite');
+      const pausadoUsuario = pausas.has('usuario');
+      btnToggle.dataset.state = pausadoUsuario ? 'paused' : 'playing';
+      btnToggle.setAttribute('aria-label', pausadoUsuario ? 'Reanudar rotación automática' : 'Pausar rotación automática');
+      gestionarVideos();
+    };
+    const pausar = (m: string) => {
+      pausas.add(m);
+      actualizarPausa();
+    };
+    const reanudar = (m: string) => {
+      pausas.delete(m);
+      actualizarPausa();
+    };
+
+    // ── Cambio de capítulo ───────────────────────────────────────────────
+    const ir = (destino: number) => {
+      const idx = (destino + total) % total;
+      if (idx === activo) return;
+      const prev = chaps[activo];
+      const next = chaps[idx];
+      const dir = destino > activo ? 1 : -1;
+      activo = idx;
+
+      chaps.forEach((c, i) => (c.dataset.active = String(i === idx)));
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', String(i === idx));
+        t.tabIndex = i === idx ? 0 : -1;
+      });
+      cur.textContent = pad(idx + 1);
+      live.textContent = `${pad(idx + 1)} de ${pad(total)}: ${next.querySelector('[data-title]')?.textContent?.trim()}`;
+      // Mantiene visible la pestaña activa en el carril (móvil), sin mover la página
+      const tab = tabs[idx];
+      if (tablist.scrollWidth > tablist.clientWidth) {
+        const r = tab.getBoundingClientRect();
+        const rl = tablist.getBoundingClientRect();
+        tablist.scrollTo({
+          left: tablist.scrollLeft + r.left - rl.left - (rl.width - r.width) / 2,
+          behavior: mqReduce.matches ? 'auto' : 'smooth',
+        });
+      }
+
+      tl?.progress(1).kill();
+      if (mqReduce.matches) {
+        // Reduced-motion: solo fundido de 150ms
+        tl = gsap
+          .timeline()
+          .to(prev, { autoAlpha: 0, duration: 0.15, ease: 'none' }, 0)
+          .fromTo(next, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15, ease: 'none' }, 0);
+      } else {
+        const bg = next.querySelector('[data-bg]');
+        const title = next.querySelector('[data-title]');
+        const items = next.querySelectorAll('[data-item], .hero-num');
+        tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
+        // Barrido rojo con clip-path en la dirección del cambio
+        tl.fromTo(sweep, { clipPath: dir > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: 0.28, ease: 'power2.in' }, 0);
+        tl.to(sweep, { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', duration: 0.35, ease: 'power2.out' }, 0.28);
+        // Sale el anterior (fundido + blur), entra el siguiente (blur→nítido)
+        tl.to(prev, { autoAlpha: 0, filter: 'blur(12px)', duration: 0.4 }, 0.1);
+        tl.fromTo(next, { autoAlpha: 0, filter: 'blur(12px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 0.5, clearProps: 'filter' }, 0.22);
+        tl.fromTo(bg, { scale: 1.08 }, { scale: 1, duration: 1.4, ease: 'power3.out' }, 0.22);
+        // El tracking del título se cierra de 0.6em a su valor final
+        tl.fromTo(title, { letterSpacing: '0.6em', paddingLeft: '0.6em' }, { letterSpacing: '', paddingLeft: '', duration: 1.1, ease: 'power3.out', clearProps: 'letterSpacing,paddingLeft' }, 0.22);
+        tl.fromTo(items, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.07, ease: 'power3.out' }, 0.35);
+      }
+
+      // Cada cambio (manual o automático) reinicia el reloj del autoplay
+      iniciarProgreso();
+      gestionarVideos();
+    };
+
+    // Estado inicial: el capítulo 1 ya está visible desde el servidor
+    gsap.set(chaps.slice(1), { autoAlpha: 0 });
+    iniciarProgreso();
+    actualizarPausa();
+
+    // ── Controles ────────────────────────────────────────────────────────
+    root.querySelector('[data-prev]')!.addEventListener('click', () => ir(activo - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => ir(activo + 1));
+    btnToggle.addEventListener('click', () => (pausas.has('usuario') ? reanudar('usuario') : pausar('usuario')));
+    tabs.forEach((t, i) => t.addEventListener('click', () => ir(i)));
+
+    // Teclado en las pestañas (patrón WAI tabs: flechas, Inicio, Fin)
+    tablist.addEventListener('keydown', (e) => {
+      const mapa: Record<string, number> = { ArrowRight: activo + 1, ArrowLeft: activo - 1, Home: 0, End: total - 1 };
+      if (!(e.key in mapa)) return;
+      e.preventDefault();
+      ir(mapa[e.key]);
+      tabs[activo].focus();
+    });
+
+    // Pausa mientras el usuario lee/interactúa (hover sobre texto o barra, foco dentro)
+    root.querySelectorAll<HTMLElement>('[data-content], [data-bar]').forEach((el) => {
+      el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && pausar('hover'));
+      el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && reanudar('hover'));
+    });
+    root.addEventListener('focusin', () => pausar('foco'));
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node)) reanudar('foco');
+    });
+
+    // Fuera de pantalla o pestaña oculta: no gastar CPU ni datos
+    new IntersectionObserver(([e]) => (e.isIntersecting ? reanudar('fuera') : pausar('fuera')), {
+      threshold: 0.25,
+    }).observe(root);
+    document.addEventListener('visibilitychange', () => (document.hidden ? pausar('oculto') : reanudar('oculto')));
+
+    // Swipe horizontal en táctil (el scroll vertical sigue siendo nativo: touch-action pan-y)
+    let x0 = 0;
+    let y0 = 0;
+    let tocando = false;
+    slides.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      tocando = true;
+      x0 = e.clientX;
+      y0 = e.clientY;
+    });
+    slides.addEventListener('pointerup', (e) => {
+      if (!tocando) return;
+      tocando = false;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.5) ir(activo + (dx < 0 ? 1 : -1));
+    });
+    slides.addEventListener('pointercancel', () => (tocando = false));
+
+    // Ancla "Todos los servicios": desplazamiento suave con Lenis si está activo
+    root.querySelector<HTMLAnchorElement>('[data-all]')!.addEventListener('click', (e) => {
+      const destino = document.getElementById('servicios');
+      if (!destino) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(destino, { offset: 0, duration: 1.1 });
+      else destino.scrollIntoView({ behavior: mqReduce.matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#servicios');
+    });
+
+    // Parallax suave de salida (solo con movimiento): solo los fondos se quedan
+    // atrás; el texto y la barra no se mueven para no solaparse entre sí
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.to(root.querySelectorAll('[data-bg]'), {
+        yPercent: 14,
+        ease: 'none',
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
+      });
+    });
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  }
+</script>
+
+<style>
+  .hero {
+    --hh: 4rem; /* alto del header fijo */
+    --peek: 3rem; /* lo que asoma de la sección siguiente */
+    --gutter: 1rem;
+    --wa-clear: 5.5rem; /* espacio para el botón flotante de WhatsApp */
+    --display: 'Unbounded', Montserrat, system-ui, sans-serif;
+    position: relative;
+    height: calc(100svh - var(--peek));
+    min-height: 36rem;
+    overflow: hidden;
+    isolation: isolate;
+    background: #0a0a0a;
+    color: #fff;
+  }
+  @media (min-width: 768px) {
+    .hero {
+      --peek: 4.5rem;
+      --gutter: 2.5rem;
+      --wa-clear: 6.5rem;
+      min-height: 38rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      --hh: 5rem;
+    }
+  }
+
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y;
+  }
+
+  /* ── Capítulos (el primero visible sin JS) ── */
+  .hero-chap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .hero-chap:first-child {
+    opacity: 1;
+    visibility: visible;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: #0a0a0a;
+    will-change: transform;
+  }
+  .hero-bg picture,
+  .hero-img,
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-video {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .hero-video.is-ready {
+    opacity: 1;
+  }
+  @media (max-width: 767.98px) {
+    .hero-img {
+      object-position: 62% 50%;
+    }
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 50%, rgba(10, 10, 10, 0.62), transparent 75%),
+      linear-gradient(
+        to bottom,
+        rgba(10, 10, 10, 0.6),
+        transparent 24%,
+        transparent 55%,
+        rgba(10, 10, 10, 0.88)
+      );
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: calc(var(--hh) + 2rem) 1.25rem 7rem;
+    max-width: 72rem;
+  }
+  .hero-num {
+    margin: 0 0 1rem;
+    font: 500 0.72rem/1 Inter, sans-serif;
+    letter-spacing: 0.3em;
+    color: #d4d4d8;
+  }
+  .hero-title {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 300;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 0.55rem + 4.4vw, 4.75rem);
+    line-height: 1.1;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em; /* compensa el tracking final para centrar ópticamente */
+    color: #fff;
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+  }
+  .hero-sub {
+    margin: 1.25rem auto 1.75rem;
+    max-width: 36rem;
+    font: 400 clamp(0.9rem, 0.82rem + 0.35vw, 1.0625rem) / 1.6 Inter, sans-serif;
+    color: #e4e4e7;
+    text-shadow: 0 1px 16px rgba(0, 0, 0, 0.7);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.875rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font: 600 0.72rem/1 Inter, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      transform 0.25s;
+  }
+  .hero-btn:active {
+    transform: scale(0.97);
+  }
+  .hero-btn--wa {
+    background: #c5002c;
+    box-shadow: 0 8px 30px -8px rgba(197, 0, 44, 0.7);
+  }
+  .hero-btn--wa:hover {
+    background: #e0003a;
+  }
+  .hero-btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(10, 10, 10, 0.4);
+    backdrop-filter: blur(6px);
+  }
+  .hero-btn--ghost:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .hero-btn:focus-visible,
+  .hero-ctrl:focus-visible,
+  .hero-tab:focus-visible,
+  .hero-all:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  /* El carril tiene overflow: el foco va por dentro para no recortarse */
+  .hero-tab:focus-visible {
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+
+  /* ── Barrido rojo ── */
+  .hero-sweep {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0);
+    background: linear-gradient(
+      90deg,
+      rgba(197, 0, 44, 0) 0%,
+      rgba(197, 0, 44, 0.5) 70%,
+      rgba(255, 70, 100, 0.8) 100%
+    );
+  }
+
+  /* ── H1 de marca ── */
+  .hero-top {
+    position: absolute;
+    z-index: 6;
+    top: calc(var(--hh) + 1rem);
+    left: var(--gutter);
+    right: var(--gutter);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    margin: 0;
+    font: 600 0.7rem/1 Inter, sans-serif;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #e4e4e7;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    margin-right: 0.75rem;
+    vertical-align: middle;
+    background: #c5002c;
+  }
+
+  /* ── Barra inferior ── */
+  .hero-bar {
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'tabs tabs'
+      'ctrl all';
+    align-items: center;
+    row-gap: 0.25rem;
+    padding: 0 var(--wa-clear) 1.5rem var(--gutter);
+  }
+  .hero-controls {
+    grid-area: ctrl;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+  }
+  .hero-ctrl {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    color: #fff;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .hero-ctrl:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .hero-ctrl--play {
+    margin-left: 0.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .hero-ctrl--play .i-play,
+  .hero-ctrl--play[data-state='paused'] .i-pause {
+    display: none;
+  }
+  .hero-ctrl--play[data-state='paused'] .i-play {
+    display: block;
+  }
+  .hero-counter {
+    margin: 0;
+    min-width: 4.5rem;
+    text-align: center;
+    font: 300 1.125rem/1 var(--display);
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hero-counter-tot {
+    font-size: 0.7rem;
+    color: #a1a1aa;
+  }
+
+  .hero-tabs {
+    grid-area: tabs;
+    display: flex;
+    gap: 0.5rem;
+    margin-right: calc(var(--gutter) - var(--wa-clear));
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+  .hero-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .hero-tab {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    min-width: 6.5rem;
+    padding: 0.75rem 0.25rem 0.6rem 0;
+    background: none;
+    border: 0;
+    color: #a1a1aa;
+    text-align: left;
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition: color 0.25s;
+  }
+  .hero-tab:hover,
+  .hero-tab[aria-selected='true'] {
+    color: #fff;
+  }
+  .hero-tab-bar {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 2px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .hero-tab-fill {
+    position: absolute;
+    inset: 0;
+    background: #c5002c;
+    box-shadow: 0 0 10px #c5002c;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .hero-tab[aria-selected='true'] .hero-tab-fill {
+    background: #ff2a55;
+  }
+  .hero-tab-num {
+    font: 300 0.68rem/1 var(--display);
+    letter-spacing: 0.15em;
+    color: inherit;
+    opacity: 0.8;
+  }
+  .hero-tab-label {
+    font: 600 0.7rem/1 Inter, sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hero-all {
+    grid-area: all;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    font: 600 0.7rem/1 Inter, sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: rgba(197, 0, 44, 0.9);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+    white-space: nowrap;
+  }
+  .hero-all:hover {
+    text-decoration-color: #fff;
+  }
+
+  @media (max-width: 767.98px) {
+    .hero-chap {
+      align-items: flex-end;
+    }
+    .hero-content {
+      padding-bottom: 9.5rem;
+    }
+    .hero-title {
+      letter-spacing: 0.2em;
+      padding-left: 0.2em;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 20rem;
+      margin: 0 auto;
+    }
+    /* En móvil el contador de capítulo ya vive en la barra inferior */
+    .hero-num {
+      display: none;
+    }
+    .hero-controls [data-prev],
+    .hero-controls [data-next] {
+      display: none;
+    }
+    .hero-counter {
+      min-width: 3.75rem;
+    }
+    .hero-all-pre {
+      display: none;
+    }
+  }
+
+  /* Escritorio: una sola fila [controles | pestañas | todos los servicios] */
+  @media (min-width: 768px) {
+    .hero-bar {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: 'ctrl tabs all';
+      column-gap: 2rem;
+      padding-bottom: 1.75rem;
+    }
+    .hero-tabs {
+      margin-right: 0;
+      padding-right: 0;
+      gap: 1rem;
+    }
+    .hero-tab {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .hero-tab-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-content {
+      padding-bottom: 6rem;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1199.98px) {
+    .hero-all,
+    .hero-tab-label {
+      letter-spacing: 0.12em;
+    }
+  }
+
+  /* ── Fondos CSS: carbón + capas ── */
+  .hero-carbon {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, #1f1f22, #0a0a0a 70%);
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    width: 80vmax;
+    height: 50vmax;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      closest-side,
+      rgba(197, 0, 44, 0.38),
+      rgba(197, 0, 44, 0.08) 60%,
+      transparent
+    );
+    filter: blur(20px);
+  }
+  .hero-glow--alt {
+    top: 45%;
+    background: radial-gradient(closest-side, rgba(197, 0, 44, 0.3), transparent);
+  }
+  /* Ondas de audio */
+  .hero-eq {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: 18%;
+    height: 34%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  }
+  .hero-eq span {
+    flex: 1;
+    height: var(--h);
+    border-radius: 2px;
+    background: linear-gradient(
+      to bottom,
+      rgba(197, 0, 44, 0.1),
+      #c5002c 50%,
+      rgba(197, 0, 44, 0.1)
+    );
+    opacity: 0.75;
+    transform-origin: center;
+    animation: hero-eq var(--t) ease-in-out var(--d) infinite alternate;
+  }
+  /* Las animaciones CSS de fondo solo corren en el capítulo activo */
+  .hero-chap[data-active='false'] :is(.hero-eq span, .hero-radar b, .hero-rec em) {
+    animation-play-state: paused;
+  }
+  @keyframes hero-eq {
+    from {
+      transform: scaleY(0.25);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  /* Visor + radar */
+  .hero-radar {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(95vh, 80vw);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+  }
+  .hero-radar i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .hero-radar i:nth-child(2) {
+    inset: 18%;
+  }
+  .hero-radar i:nth-child(3) {
+    inset: 36%;
+  }
+  .hero-radar b {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(197, 0, 44, 0.35),
+      rgba(197, 0, 44, 0) 25%,
+      transparent
+    );
+    animation: hero-spin 6s linear infinite;
+  }
+  @keyframes hero-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .hero-viewfinder {
+    position: absolute;
+    inset: calc(var(--hh) + 2.75rem) var(--gutter) 7.5rem;
+  }
+  .hero-viewfinder .c {
+    position: absolute;
+    width: 2rem;
+    height: 2rem;
+    border: 0 solid rgba(255, 255, 255, 0.55);
+  }
+  .hero-viewfinder .c1 {
+    top: 0;
+    left: 0;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+  .hero-viewfinder .c2 {
+    top: 0;
+    right: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+  }
+  .hero-viewfinder .c3 {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+  }
+  .hero-viewfinder .c4 {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+  .hero-rec {
+    position: absolute;
+    top: 0.75rem;
+    right: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font: 600 0.65rem/1 Inter, sans-serif;
+    letter-spacing: 0.25em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .hero-rec em {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff2a55;
+    animation: hero-blink 1.4s steps(1) infinite;
+  }
+  @keyframes hero-blink {
+    50% {
+      opacity: 0.15;
+    }
+  }
+  .hero-cross {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    transform: translate(-50%, -50%);
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) center / 1px 100%
+        no-repeat,
+      linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) center / 100% 1px
+        no-repeat;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-eq span,
+    .hero-radar b,
+    .hero-rec em {
+      animation: none;
+    }
+    .hero-eq span {
+      transform: scaleY(0.7);
+    }
+    .hero-video {
+      display: none;
+    }
+  }
+</style>

@@ -1,82 +1,367 @@
 ---
-interface Service {
-  title: string;
-  description: string;
-  href: string;
-  icon: string;
-  features: string[];
-  badge?: string;
-}
+// Servicios como paneles fotográficos oscuros, misma familia visual que el hero.
+// Desktop: paneles expansibles (hover/foco/toque). Móvil: carrusel con scroll-snap y peek.
+import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
+import { heroChapters } from '@/data/chapters';
 
 interface Props {
   title?: string;
   subtitle?: string;
-  services: Service[];
+  /** Heredado: index.astro todavía lo pasa; los paneles salen de chapters.ts */
+  services?: unknown[];
 }
 
 const {
   title = 'Nuestros Servicios',
-  subtitle = 'Todo lo que tu vehículo necesita, en un solo lugar',
-  services,
+  subtitle = 'Polarizado, sonido y eléctrico automotriz en un solo lugar',
 } = Astro.props;
+
+// Última palabra del título como acento (color sólido)
+const palabras = title.trim().split(' ');
+const acento = palabras.pop();
+const inicioTitulo = palabras.join(' ');
+
+// Fotos por servicio: fotos del hero o derivados de los pósters de Remotion
+const foto = (id: string, base: string, anchos: [number, number]) => ({
+  avif: `${base}-${anchos[0]}.avif ${anchos[0]}w, ${base}-${anchos[1]}.avif ${anchos[1]}w`,
+  webp: `${base}-${anchos[0]}.webp ${anchos[0]}w, ${base}-${anchos[1]}.webp ${anchos[1]}w`,
+  src: `${base}-${anchos[1]}.webp`,
+  w: 1600,
+  h: 900,
+});
+const fotos: Record<string, ReturnType<typeof foto>> = {
+  polarizado: foto('polarizado', '/images/hero/polarizado', [800, 1600]),
+  sonido: foto('sonido', '/images/services/sonido', [800, 1200]),
+  alarmas: foto('alarmas', '/images/hero/alarmas', [800, 1600]),
+  camaras: foto('camaras', '/images/services/camaras', [800, 1200]),
+  electrico: foto('electrico', '/images/hero/electrico', [800, 1600]),
+};
+
+// Variantes reales de polarizado que ya existían como enlaces en el sitio
+const extras: Record<string, { label: string; href: string }[]> = {
+  polarizado: [
+    { label: 'Nanocerámica', href: '/polarizados#nanoceramica' },
+    { label: 'HD', href: '/polarizados#hd' },
+  ],
+};
+
+const paneles = heroChapters.map((c, i) => ({
+  ...c,
+  num: String(i + 1).padStart(2, '0'),
+  foto: fotos[c.id],
+  extras: extras[c.id] ?? [],
+}));
 ---
 
-<section class="py-20 lg:py-28 bg-brand-black" aria-labelledby="services-heading">
+<section
+  id="servicios"
+  class="chapter py-20 lg:py-28 scroll-mt-16 lg:scroll-mt-20"
+  aria-labelledby="services-heading"
+>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header de sección -->
-    <div class="text-center mb-14">
-      <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Lo que hacemos</span>
-      <h2 id="services-heading" class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
-        {title}
+    <div class="mb-10 lg:mb-14 max-w-2xl" data-reveal>
+      <h2 id="services-heading" class="section-title mb-5">
+        {inicioTitulo} <em>{acento}</em>
       </h2>
-      <p class="text-gray-400 text-base max-w-xl mx-auto">{subtitle}</p>
+      <p class="section-desc !mx-0">{subtitle}</p>
     </div>
+  </div>
 
-    <!-- Grid de servicios -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {services.map(({ title, description, href, icon, features, badge }) => (
-        <a
-          href={href}
-          class="group relative bg-brand-card border border-brand-border rounded-2xl p-6 hover:border-brand-red/50 hover:bg-brand-card/80 transition-all duration-300 flex flex-col"
-        >
-          {badge && (
-            <span class="absolute top-4 right-4 bg-brand-red text-white text-xs font-bold px-2.5 py-1 rounded-full">
-              {badge}
-            </span>
-          )}
+  <!-- Móvil: carrusel con peek de la siguiente tarjeta. Desktop: paneles expansibles -->
+  <div class="svc-wrap max-w-7xl mx-auto lg:px-8" data-reveal>
+    <div class="svc-track" role="list">
+      {
+        paneles.map((p, i) => (
+          <article
+            class="svc-panel"
+            role="listitem"
+            data-active={i === 0 ? '' : undefined}
+            aria-labelledby={`svc-${p.id}`}
+          >
+            <picture class="svc-bg" aria-hidden="true">
+              <source type="image/avif" srcset={p.foto.avif} sizes="(min-width: 1024px) 40vw, 80vw" />
+              <source type="image/webp" srcset={p.foto.webp} sizes="(min-width: 1024px) 40vw, 80vw" />
+              <img
+                src={p.foto.src}
+                alt=""
+                width={p.foto.w}
+                height={p.foto.h}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <span class="svc-shade" aria-hidden="true"></span>
+            <span class="svc-light" aria-hidden="true"></span>
 
-          <!-- Ícono -->
-          <div class="w-12 h-12 bg-brand-red/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-brand-red/20 transition-colors">
-            <span class="text-2xl" role="img" aria-hidden="true">{icon}</span>
-          </div>
+            <span class="svc-num font-display" aria-hidden="true">{p.num}</span>
+            <h3 id={`svc-${p.id}`} class="svc-title font-display">{p.titulo}</h3>
 
-          <!-- Contenido -->
-          <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-brand-red transition-colors">
-            {title}
-          </h3>
-          <p class="text-gray-400 text-sm leading-relaxed mb-5">{description}</p>
-
-          <!-- Features -->
-          <ul class="space-y-2 mt-auto">
-            {features.map(feature => (
-              <li class="flex items-center gap-2 text-sm text-gray-300">
-                <svg class="w-4 h-4 text-brand-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                </svg>
-                {feature}
-              </li>
-            ))}
-          </ul>
-
-          <!-- Arrow -->
-          <div class="mt-6 flex items-center gap-1.5 text-brand-red text-sm font-semibold">
-            Ver más
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </div>
-        </a>
-      ))}
+            <div class="svc-body">
+              <p class="svc-benefit">{p.subtitulo}</p>
+              {p.extras.length > 0 && (
+                <p class="svc-extras">
+                  {p.extras.map((e, j) => (
+                    <>
+                      {j > 0 && <span aria-hidden="true"> / </span>}
+                      <a href={e.href}>{e.label}</a>
+                    </>
+                  ))}
+                </p>
+              )}
+              <div class="svc-actions">
+                <CtaWhatsApp
+                  label="Cotizar"
+                  message={`Hola, quiero cotizar ${p.cotizar}`}
+                />
+                <a class="cta cta--ghost" href={p.href}>
+                  Ver {p.titulo.toLowerCase()}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
+
+<style>
+  /* ---------- Base (móvil): carrusel horizontal con scroll-snap ---------- */
+  .svc-track {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 0 1rem 0.5rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .svc-track::-webkit-scrollbar {
+    display: none;
+  }
+  .svc-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex: 0 0 80%;
+    max-width: 22rem;
+    height: min(60svh, 30rem);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0a0a0a;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    gap: 0.5rem;
+  }
+  .svc-bg,
+  .svc-bg img,
+  .svc-shade,
+  .svc-light {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .svc-bg {
+    z-index: -3;
+  }
+  .svc-bg img {
+    object-fit: cover;
+    filter: brightness(0.95) saturate(1);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Viñeta + degradado inferior para legibilidad (AA) */
+  .svc-shade {
+    z-index: -2;
+    background:
+      linear-gradient(to top, rgba(10, 10, 10, 0.92) 6%, rgba(10, 10, 10, 0.45) 38%, transparent 70%),
+      radial-gradient(ellipse at center, transparent 50%, rgba(10, 10, 10, 0.5) 100%);
+  }
+  /* Luz roja de marca desde la esquina inferior */
+  .svc-light {
+    z-index: -1;
+    background: radial-gradient(ellipse 80% 60% at 0% 100%, rgba(197, 0, 44, 0.32), transparent 70%);
+    opacity: 0.7;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .svc-num {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.25rem;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: #ff5a78;
+  }
+  .svc-title {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .svc-benefit {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    max-width: 30ch;
+  }
+  .svc-extras {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .svc-extras a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+  }
+  .svc-extras a:hover {
+    color: #fff;
+    text-decoration-color: #fff;
+  }
+  .svc-extras a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .svc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .svc-actions :global(.cta) {
+    flex: 1 1 auto;
+    padding: 0 1rem;
+  }
+
+  /* ---------- Desktop: paneles expansibles ---------- */
+  @media (min-width: 1024px) {
+    .svc-track {
+      overflow: visible;
+      padding: 0;
+      gap: 0.75rem;
+      height: 36rem;
+      scroll-snap-type: none;
+    }
+    .svc-panel {
+      flex: 1 1 0;
+      max-width: none;
+      height: 100%;
+      min-width: 0;
+      border-radius: 1.25rem;
+      padding: 0;
+      transition:
+        flex-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.4s;
+    }
+    .svc-panel[data-active] {
+      flex-grow: 4.2;
+      border-color: rgba(197, 0, 44, 0.45);
+    }
+    .svc-panel[data-active] .svc-light {
+      opacity: 1;
+    }
+    .svc-panel[data-active] .svc-bg img {
+      transform: scale(1.04);
+    }
+    .svc-panel:not([data-active]) .svc-bg img {
+      filter: brightness(0.7) saturate(0.85);
+    }
+    .svc-num {
+      left: 50%;
+      transform: translateX(-50%);
+      top: 1.5rem;
+    }
+    .svc-panel[data-active] .svc-num {
+      left: 2.25rem;
+      transform: none;
+    }
+    /* Título vertical anclado abajo-izquierda: no salta al expandir */
+    .svc-title {
+      position: absolute;
+      left: 50%;
+      bottom: 1.75rem;
+      transform: translateX(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      white-space: nowrap;
+      transition:
+        left 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .svc-panel[data-active] .svc-title {
+      left: 2.25rem;
+      transform: rotate(180deg);
+    }
+    .svc-body {
+      position: absolute;
+      left: 5rem;
+      right: 2rem;
+      bottom: 1.75rem;
+      width: 24rem;
+      max-width: calc(100% - 7rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition:
+        opacity 0.3s,
+        transform 0.3s;
+    }
+    .svc-panel[data-active] .svc-body {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      transition:
+        opacity 0.5s 0.25s,
+        transform 0.6s 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .svc-benefit {
+      font-size: 1rem;
+    }
+    .svc-actions :global(.cta) {
+      flex: 0 0 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc-panel,
+    .svc-title,
+    .svc-body,
+    .svc-bg img,
+    .svc-light {
+      transition: none !important;
+    }
+    .svc-panel[data-active] .svc-bg img {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Panel activo (solo desktop): hover con puntero fino, foco por teclado y toque.
+  // Sin JS queda abierto el primero; en móvil el atributo no tiene efecto visual.
+  const paneles = Array.from(document.querySelectorAll<HTMLElement>('.svc-panel'));
+  const activar = (el: HTMLElement) => {
+    if (el.hasAttribute('data-active')) return;
+    paneles.forEach((p) => p.toggleAttribute('data-active', p === el));
+  };
+  paneles.forEach((p) => {
+    p.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') activar(p);
+    });
+    p.addEventListener('focusin', () => activar(p));
+    p.addEventListener('click', () => activar(p));
+  });
+</script>

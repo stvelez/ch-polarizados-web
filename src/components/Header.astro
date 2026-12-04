@@ -1,27 +1,57 @@
 ---
 const whatsapp = '+573054001112';
 const currentPath = Astro.url.pathname;
+const esHome = currentPath === '/';
 
+// Iconos SVG inline (trazo 1.75, 24x24) por servicio
 const servicios = [
-  { label: 'Polarizado Nanocerámica y HD', href: '/polarizados', icon: '🪟' },
-  { label: 'Sonido para Carros',           href: '/sonido',      icon: '🔊' },
-  { label: 'Alarmas y Bloqueo de Puertas', href: '/alarmas',     icon: '🔒' },
-  { label: 'Cámaras y Sensores',           href: '/camaras',     icon: '📷' },
-  { label: 'Eléctrico Automotriz',         href: '/electrico',   icon: '⚡' },
+  {
+    label: 'Polarizado Nanocerámica y HD',
+    href: '/polarizados',
+    icon: 'M3 5h18v14H3zM3 9h18M8 5v14',
+  },
+  {
+    label: 'Sonido para Carros',
+    href: '/sonido',
+    icon: 'M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13',
+  },
+  {
+    label: 'Alarmas y Bloqueo de Puertas',
+    href: '/alarmas',
+    icon: 'M6 11V8a6 6 0 0112 0v3M5 11h14v10H5zM12 15v2',
+  },
+  {
+    label: 'Cámaras y Sensores',
+    href: '/camaras',
+    icon: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z',
+  },
+  {
+    label: 'Eléctrico Automotriz',
+    href: '/electrico',
+    icon: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
+  },
 ];
 
-const isServicioActive = servicios.some(s => currentPath.startsWith(s.href));
+const isServicioActive = servicios.some((s) => currentPath.startsWith(s.href));
+const linkBase =
+  'px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-300 ease-out-expo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+const linkIdle = 'text-white/80 hover:text-white hover:bg-white/10';
+const linkActive = 'text-white bg-brand-red/20 ring-1 ring-inset ring-brand-red/40';
 ---
 
 <header
   id="header"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-brand-black/80 backdrop-blur-md border-b border-brand-border"
+  data-scrolled="false"
+  class="fixed top-0 left-0 right-0 z-50 border-b border-transparent bg-transparent transition-[transform,background-color,border-color,backdrop-filter] duration-500 ease-out-expo data-[scrolled=true]:bg-brand-black/85 data-[scrolled=true]:backdrop-blur-xl data-[scrolled=true]:border-brand-border data-[hidden=true]:-translate-y-full"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 lg:h-20">
-
       <!-- Logo -->
-      <a href="/" class="group" aria-label="CH Polarizados - Inicio">
+      <a
+        href="/"
+        class="group rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        aria-label="CH Polarizados - Inicio"
+      >
         <img
           src="/images/logo-blanco.png"
           alt="CH Polarizados"
@@ -32,16 +62,10 @@ const isServicioActive = servicios.some(s => currentPath.startsWith(s.href));
 
       <!-- Nav Desktop -->
       <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
-        <!-- Inicio -->
         <a
           href="/"
-          class:list={[
-            'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
-            currentPath === '/'
-              ? 'text-brand-red bg-brand-red/10'
-              : 'text-gray-300 hover:text-white hover:bg-white/5',
-          ]}
-          aria-current={currentPath === '/' ? 'page' : undefined}
+          class:list={[linkBase, esHome ? linkActive : linkIdle]}
+          aria-current={esHome ? 'page' : undefined}
         >
           Inicio
         </a>
@@ -50,57 +74,69 @@ const isServicioActive = servicios.some(s => currentPath.startsWith(s.href));
         <div class="relative" id="servicios-dropdown">
           <button
             id="servicios-btn"
-            class:list={[
-              'flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
-              isServicioActive
-                ? 'text-brand-red bg-brand-red/10'
-                : 'text-gray-300 hover:text-white hover:bg-white/5',
-            ]}
+            type="button"
+            class:list={[linkBase, 'flex items-center gap-1.5', isServicioActive ? linkActive : linkIdle]}
             aria-expanded="false"
             aria-haspopup="true"
+            aria-controls="servicios-panel"
           >
             Servicios
-            <svg class="w-3.5 h-3.5 transition-transform duration-200" id="servicios-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+            <svg
+              class="w-3.5 h-3.5 transition-transform duration-300 ease-out-expo"
+              id="servicios-arrow"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"
+              ></path>
             </svg>
           </button>
 
-          <!-- Dropdown panel -->
           <div
             id="servicios-panel"
-            class="hidden absolute left-0 top-full mt-2 w-64 bg-brand-dark border border-brand-border rounded-xl shadow-xl shadow-black/40 overflow-hidden"
-            role="menu"
+            class="hidden absolute left-0 top-full mt-3 w-72 bg-brand-dark/95 backdrop-blur-xl border border-brand-border rounded-xl shadow-2xl shadow-black/60 overflow-hidden"
           >
-            {servicios.map(({ label, href, icon }) => {
-              const active = currentPath.startsWith(href);
-              return (
-                <a
-                  href={href}
-                  role="menuitem"
-                  class:list={[
-                    'flex items-center gap-3 px-4 py-3 text-sm transition-colors border-b border-brand-border last:border-0',
-                    active
-                      ? 'text-brand-red bg-brand-red/10'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5',
-                  ]}
-                >
-                  <span class="text-base" aria-hidden="true">{icon}</span>
-                  {label}
-                </a>
-              );
-            })}
+            {
+              servicios.map(({ label, href, icon }) => {
+                const active = currentPath.startsWith(href);
+                return (
+                  <a
+                    href={href}
+                    class:list={[
+                      'group/item flex items-center gap-3 px-4 py-3 text-sm transition-colors border-b border-brand-border last:border-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white',
+                      active
+                        ? 'text-white bg-brand-red/15'
+                        : 'text-gray-300 hover:text-white hover:bg-white/5',
+                    ]}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <span class="grid place-items-center w-8 h-8 rounded-lg bg-brand-red/10 text-brand-red group-hover/item:bg-brand-red group-hover/item:text-white transition-colors">
+                      <svg
+                        class="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d={icon} />
+                      </svg>
+                    </span>
+                    {label}
+                  </a>
+                );
+              })
+            }
           </div>
         </div>
 
-        <!-- Blog -->
         <a
           href="/blog"
-          class:list={[
-            'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
-            currentPath.startsWith('/blog')
-              ? 'text-brand-red bg-brand-red/10'
-              : 'text-gray-300 hover:text-white hover:bg-white/5',
-          ]}
+          class:list={[linkBase, currentPath.startsWith('/blog') ? linkActive : linkIdle]}
           aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}
         >
           Blog
@@ -113,84 +149,107 @@ const isServicioActive = servicios.some(s => currentPath.startsWith(s.href));
           href={`https://wa.me/${whatsapp}?text=Hola,%20quiero%20cotizar%20un%20servicio`}
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-brand-red text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-brand-red-hover transition-colors"
+          class="bg-brand-red text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-brand-red-hover transition-colors shadow-lg shadow-brand-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Cotizar ahora
         </a>
       </div>
 
-      <!-- Hamburger mobile -->
+      <!-- Hamburguesa móvil -->
       <button
         id="menu-btn"
-        class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+        type="button"
+        class="md:hidden p-2 rounded-lg text-white/90 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
         aria-label="Abrir menú"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"
+          ></path>
         </svg>
-        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"
+          ></path>
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
+  <!-- Menú móvil -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-t border-brand-border bg-brand-dark"
-    aria-label="Menú móvil"
+    class="hidden md:hidden border-t border-brand-border bg-brand-black/95 backdrop-blur-xl max-h-[calc(100dvh-4rem)] overflow-y-auto"
   >
-    <nav class="px-4 pt-3 pb-4 space-y-1">
+    <nav class="px-4 pt-3 pb-4 space-y-1" aria-label="Menú móvil">
       <a
         href="/"
         class:list={[
-          'block px-4 py-3 rounded-lg text-sm font-medium transition-all',
-          currentPath === '/'
-            ? 'text-brand-red bg-brand-red/10'
-            : 'text-gray-300 hover:text-white hover:bg-white/5',
+          'block px-4 py-3 rounded-lg text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white',
+          esHome ? 'text-white bg-brand-red/20' : 'text-gray-200 hover:text-white hover:bg-white/5',
         ]}
-        aria-current={currentPath === '/' ? 'page' : undefined}
+        aria-current={esHome ? 'page' : undefined}
       >
         Inicio
       </a>
 
-      <div class="px-4 pt-2 pb-1">
-        <p class="text-xs font-bold uppercase tracking-widest text-gray-500">Servicios</p>
+      <div class="px-4 pt-3 pb-1">
+        <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Servicios</p>
       </div>
 
-      {servicios.map(({ label, href, icon }) => {
-        const active = currentPath.startsWith(href);
-        return (
-          <a
-            href={href}
-            class:list={[
-              'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all',
-              active
-                ? 'text-brand-red bg-brand-red/10'
-                : 'text-gray-300 hover:text-white hover:bg-white/5',
-            ]}
-            aria-current={active ? 'page' : undefined}
-          >
-            <span aria-hidden="true">{icon}</span>
-            {label}
-          </a>
-        );
-      })}
+      {
+        servicios.map(({ label, href, icon }) => {
+          const active = currentPath.startsWith(href);
+          return (
+            <a
+              href={href}
+              class:list={[
+                'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white',
+                active ? 'text-white bg-brand-red/20' : 'text-gray-200 hover:text-white hover:bg-white/5',
+              ]}
+              aria-current={active ? 'page' : undefined}
+            >
+              <svg
+                class="w-5 h-5 text-brand-red shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d={icon} />
+              </svg>
+              {label}
+            </a>
+          );
+        })
+      }
 
       <a
         href="/blog"
         class:list={[
-          'block px-4 py-3 rounded-lg text-sm font-medium transition-all',
+          'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white',
           currentPath.startsWith('/blog')
-            ? 'text-brand-red bg-brand-red/10'
-            : 'text-gray-300 hover:text-white hover:bg-white/5',
+            ? 'text-white bg-brand-red/20'
+            : 'text-gray-200 hover:text-white hover:bg-white/5',
         ]}
         aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}
       >
-        📝 Blog
+        <svg
+          class="w-5 h-5 text-brand-red shrink-0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h4"></path>
+        </svg>
+        Blog
       </a>
 
       <div class="pt-3">
@@ -198,7 +257,7 @@ const isServicioActive = servicios.some(s => currentPath.startsWith(s.href));
           href={`https://wa.me/${whatsapp}?text=Hola,%20quiero%20cotizar%20un%20servicio`}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center justify-center w-full bg-brand-red text-white text-sm font-bold px-4 py-3 rounded-lg"
+          class="flex items-center justify-center w-full bg-brand-red text-white text-sm font-semibold px-4 py-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Cotizar por WhatsApp
         </a>
@@ -207,66 +266,114 @@ const isServicioActive = servicios.some(s => currentPath.startsWith(s.href));
   </div>
 </header>
 
-<!-- Spacer para que el contenido no quede debajo del header fijo -->
-<div class="h-16 lg:h-20"></div>
+<!-- Espaciador: en la home el hero llega hasta arriba, bajo el header transparente -->
+{!esHome && <div class="h-16 lg:h-20"></div>}
 
 <script>
-  // Mobile menu toggle
+  const header = document.getElementById('header');
   const btn = document.getElementById('menu-btn');
   const menu = document.getElementById('mobile-menu');
   const iconOpen = document.getElementById('icon-open');
   const iconClose = document.getElementById('icon-close');
-
-  btn?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    iconOpen?.classList.toggle('hidden');
-    iconClose?.classList.toggle('hidden');
-    btn?.setAttribute('aria-expanded', String(!isOpen));
-  });
-
-  menu?.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      menu.classList.add('hidden');
-      iconOpen?.classList.remove('hidden');
-      iconClose?.classList.add('hidden');
-      btn?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // Servicios dropdown (desktop)
   const serviciosBtn = document.getElementById('servicios-btn');
   const serviciosPanel = document.getElementById('servicios-panel');
   const serviciosArrow = document.getElementById('servicios-arrow');
   const serviciosDropdown = document.getElementById('servicios-dropdown');
 
-  function openDropdown() {
-    serviciosPanel?.classList.remove('hidden');
-    serviciosBtn?.setAttribute('aria-expanded', 'true');
-    serviciosArrow?.classList.add('rotate-180');
+  // ── Menú móvil ──────────────────────────────────────────────
+  function setMenu(abierto: boolean) {
+    menu?.classList.toggle('hidden', !abierto);
+    iconOpen?.classList.toggle('hidden', abierto);
+    iconClose?.classList.toggle('hidden', !abierto);
+    btn?.setAttribute('aria-expanded', String(abierto));
+    btn?.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    // Un menú abierto fuerza fondo sólido y header visible
+    syncHeader();
   }
+  const menuAbierto = () => !menu?.classList.contains('hidden');
 
-  function closeDropdown() {
-    serviciosPanel?.classList.add('hidden');
-    serviciosBtn?.setAttribute('aria-expanded', 'false');
-    serviciosArrow?.classList.remove('rotate-180');
+  btn?.addEventListener('click', () => setMenu(!menuAbierto()));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  // ── Dropdown de Servicios (desktop) ─────────────────────────
+  function setDropdown(abierto: boolean) {
+    serviciosPanel?.classList.toggle('hidden', !abierto);
+    serviciosBtn?.setAttribute('aria-expanded', String(abierto));
+    serviciosArrow?.classList.toggle('rotate-180', abierto);
   }
+  const dropdownAbierto = () => !serviciosPanel?.classList.contains('hidden');
 
   serviciosBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isOpen = !serviciosPanel?.classList.contains('hidden');
-    isOpen ? closeDropdown() : openDropdown();
+    setDropdown(!dropdownAbierto());
+  });
+  document.addEventListener('click', (e) => {
+    if (!serviciosDropdown?.contains(e.target as Node)) setDropdown(false);
+  });
+  // Cierra si el foco sale del dropdown con Tab
+  serviciosDropdown?.addEventListener('focusout', (e) => {
+    const destino = (e as FocusEvent).relatedTarget as Node | null;
+    if (destino && !serviciosDropdown.contains(destino)) setDropdown(false);
+  });
+  // Flechas arriba/abajo dentro del dropdown
+  serviciosDropdown?.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    if (!dropdownAbierto()) setDropdown(true);
+    const items = Array.from(serviciosPanel?.querySelectorAll<HTMLElement>('a') ?? []);
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    const sig = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+    items[i === -1 && e.key === 'ArrowUp' ? items.length - 1 : sig]?.focus();
   });
 
-  // Cerrar al hacer click fuera
-  document.addEventListener('click', (e) => {
-    if (!serviciosDropdown?.contains(e.target as Node)) {
-      closeDropdown();
+  // Escape: cierra lo abierto y devuelve el foco a su disparador
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (dropdownAbierto()) {
+      setDropdown(false);
+      serviciosBtn?.focus();
+    }
+    if (menuAbierto()) {
+      setMenu(false);
+      btn?.focus();
     }
   });
 
-  // Cerrar con Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDropdown();
-  });
+  // ── Estado por scroll: sólido tras 80px; se oculta al bajar y reaparece al subir ──
+  let ultimoY = window.scrollY;
+  let ticking = false;
+
+  function syncHeader() {
+    if (!header) return;
+    const y = window.scrollY;
+    const scrolled = y > 80 || menuAbierto();
+    header.dataset.scrolled = String(scrolled);
+
+    const delta = y - ultimoY;
+    const foco = header.contains(document.activeElement);
+    if (menuAbierto() || dropdownAbierto() || foco || y <= 80) {
+      header.dataset.hidden = 'false';
+    } else if (delta > 6) {
+      header.dataset.hidden = 'true';
+    } else if (delta < -6) {
+      header.dataset.hidden = 'false';
+    }
+    if (Math.abs(delta) > 6) ultimoY = y;
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        syncHeader();
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+  // El foco por teclado siempre revela el header
+  header?.addEventListener('focusin', () => (header.dataset.hidden = 'false'));
+  syncHeader();
 </script>

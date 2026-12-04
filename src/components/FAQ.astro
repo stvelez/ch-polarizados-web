@@ -1,4 +1,6 @@
 ---
+import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
+
 interface FAQItem {
   question: string;
   answer: string;
@@ -10,116 +12,149 @@ interface Props {
   schema?: boolean;
 }
 
-const {
-  title = 'Preguntas Frecuentes',
-  items,
-  schema = true,
-} = Astro.props;
+const { title = 'Preguntas Frecuentes', items, schema = true } = Astro.props;
 
 // Schema FAQPage para SEO
 const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": items.map(({ question, answer }) => ({
-    "@type": "Question",
-    "name": question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": answer,
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer,
     },
   })),
 };
 ---
 
-{schema && (
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-)}
+{schema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
-<section class="py-20 lg:py-28 bg-brand-dark" aria-labelledby="faq-heading">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <span class="text-brand-red text-xs font-bold uppercase tracking-widest">FAQ</span>
-      <h2 id="faq-heading" class="font-display font-black text-3xl sm:text-4xl text-white mt-2 mb-4">
-        {title}
-      </h2>
-      <p class="text-gray-400 text-sm">
-        ¿Tienes otra pregunta?{' '}
-        <a
-          href="https://wa.me/573054001112?text=Tengo%20una%20pregunta%20sobre%20sus%20servicios"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-brand-red hover:underline"
-        >
-          Escríbenos por WhatsApp
-        </a>
-      </p>
+<section class="chapter chapter--alt py-20 lg:py-28" aria-labelledby="faq-heading">
+  <div class="mx-auto px-4 sm:px-6" style="max-width: 760px">
+    <header class="text-center mb-12 lg:mb-16" data-reveal>
+      <h2 id="faq-heading" class="section-title text-[clamp(1.5rem,3.4vw,2.6rem)]">{title}</h2>
+    </header>
+
+    <div class="faq-list" data-reveal>
+      {
+        items.map(({ question, answer }, i) => (
+          <details class="faq-item" name="faq">
+            <summary class="faq-sum">
+              <span class="faq-n" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="faq-q">{question}</span>
+              <span class="faq-icon" aria-hidden="true" />
+            </summary>
+            <div class="faq-a">
+              <p>{answer}</p>
+            </div>
+          </details>
+        ))
+      }
     </div>
 
-    <!-- Acordeón -->
-    <div class="space-y-3" role="list">
-      {items.map(({ question, answer }, i) => (
-        <div
-          class="faq-item bg-brand-card border border-brand-border rounded-xl overflow-hidden"
-          role="listitem"
-        >
-          <button
-            class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-4 text-left group"
-            aria-expanded="false"
-            aria-controls={`faq-answer-${i}`}
-            id={`faq-btn-${i}`}
-          >
-            <span class="font-medium text-white text-sm group-hover:text-brand-red transition-colors">
-              {question}
-            </span>
-            <svg
-              class="faq-icon w-5 h-5 text-brand-red shrink-0 transition-transform duration-300"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
-          </button>
-          <div
-            id={`faq-answer-${i}`}
-            role="region"
-            aria-labelledby={`faq-btn-${i}`}
-            class="faq-answer hidden px-6 pb-5"
-          >
-            <p class="text-gray-400 text-sm leading-relaxed">{answer}</p>
-          </div>
-        </div>
-      ))}
+    <div class="mt-12 text-center" data-reveal>
+      <CtaWhatsApp
+        variant="ghost"
+        label="¿Otra duda? Escríbenos"
+        message="Hola, tengo una pregunta sobre sus servicios"
+      />
     </div>
   </div>
 </section>
 
-<script>
-  const faqBtns = document.querySelectorAll<HTMLButtonElement>('.faq-btn');
-
-  faqBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const isOpen = btn.getAttribute('aria-expanded') === 'true';
-      const answer = btn.nextElementSibling as HTMLElement;
-      const icon = btn.querySelector<SVGElement>('.faq-icon');
-
-      // Cerrar todos los demás
-      faqBtns.forEach(otherBtn => {
-        if (otherBtn !== btn) {
-          otherBtn.setAttribute('aria-expanded', 'false');
-          const otherAnswer = otherBtn.nextElementSibling as HTMLElement;
-          const otherIcon = otherBtn.querySelector<SVGElement>('.faq-icon');
-          otherAnswer?.classList.add('hidden');
-          otherIcon?.classList.remove('rotate-45');
-        }
-      });
-
-      // Toggle el actual
-      btn.setAttribute('aria-expanded', String(!isOpen));
-      answer?.classList.toggle('hidden');
-      icon?.classList.toggle('rotate-45');
-    });
-  });
-</script>
+<style>
+  .faq-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .faq-sum {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.4rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-sum::-webkit-details-marker {
+    display: none;
+  }
+  .faq-sum:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .faq-n {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: #ff4d6d;
+    font-variant-numeric: tabular-nums;
+  }
+  .faq-q {
+    flex: 1;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #fff;
+    transition: color 0.2s;
+  }
+  .faq-sum:hover .faq-q {
+    color: #ff4d6d;
+  }
+  /* Indicador +/× fino: dos trazos de 1px */
+  .faq-icon {
+    position: relative;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #fff;
+  }
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-a {
+    padding: 0 0.25rem 1.6rem 3.1rem;
+  }
+  .faq-a p {
+    max-width: 62ch;
+    color: #b4b4bc;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item[open] .faq-a {
+      animation: faq-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes faq-in {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+  }
+  @media (max-width: 480px) {
+    .faq-a {
+      padding-left: 0.25rem;
+    }
+  }
+</style>
