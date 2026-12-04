@@ -9,7 +9,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -42,6 +41,40 @@
   }
 }
 
+/* ── Lenis (scroll suave en escritorio) ───────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ── Estados iniciales de reveal ───────────────────────────────────────
+   Solo se ocultan cuando initMotion() añadió `motion-ready` (triggers ya registrados).
+   `motion-failsafe` (timeout de 2 s o error en el motor) anula siempre la ocultación. */
+html.motion-ready:not(.motion-failsafe) [data-reveal],
+html.motion-ready:not(.motion-failsafe) [data-stagger] > * {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-reveal],
+  html.motion-ready [data-stagger] > * {
+    transform: none !important;
+  }
+}
+
 /* ── Componentes reutilizables ─────────────────────────────────────────── */
 @layer components {
   /* Sección de contenido centrado */
@@ -49,19 +82,97 @@
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Etiqueta de categoría sobre título de sección */
-  .section-label {
-    @apply text-brand-red text-xs font-bold uppercase tracking-widest;
-  }
-
-  /* Título principal de sección */
+  /* Título de sección: Unbounded ligero en mayúsculas, como el hero */
   .section-title {
-    @apply font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4;
+    @apply font-display font-light uppercase text-white;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: 0.1em;
+    text-wrap: balance;
+  }
+  /* Palabra de acento: color sólido, nunca degradado */
+  .section-title em,
+  .section-title .accent {
+    font-style: normal;
+    @apply text-brand-red-text;
   }
 
   /* Párrafo de descripción de sección */
   .section-desc {
-    @apply text-gray-400 text-base max-w-xl mx-auto;
+    @apply text-brand-muted text-base max-w-xl mx-auto;
+  }
+
+  /* CTA de marca (pill como el hero). Variante .cta--ghost: borde claro */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.875rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font: 600 0.72rem/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    background: #c5002c;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+  .cta:hover {
+    background: #e0003a;
+  }
+  .cta:active {
+    transform: scale(0.97);
+  }
+  .cta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .cta--lg {
+    min-height: 3.25rem;
+    padding: 0 1.9rem;
+    font-size: 0.78rem;
+  }
+  .cta--ghost {
+    background: rgba(10, 10, 10, 0.4);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .cta--ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+  }
+
+  /* Capítulo: filete superior rojo→transparente centrado + halo radial muy sutil */
+  .chapter {
+    position: relative;
+    isolation: isolate;
+    background-color: #0a0a0a;
+    background-image: radial-gradient(
+      ellipse 60% 220px at 50% 0,
+      rgba(197, 0, 44, 0.1),
+      transparent 100%
+    );
+  }
+  .chapter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(197, 0, 44, 0.55) 50%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  .chapter--alt {
+    background-color: #0d0d0f;
   }
 
   /* Botón primario dorado */
@@ -71,7 +182,7 @@
 
   /* Botón secundario borde */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border border-brand-border hover:border-gray-500 text-gray-300 hover:text-white font-medium text-sm px-6 py-3.5 rounded-xl transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 border border-brand-border hover:border-gray-500 text-brand-muted hover:text-white font-medium text-sm px-6 py-3.5 rounded-xl transition-all duration-200;
   }
 
   /* Card base */
@@ -82,11 +193,6 @@
 
 /* ── Utilities extras ──────────────────────────────────────────────────── */
 @layer utilities {
-  /* Efecto de texto degradado dorado */
-  .text-gradient-gold {
-    @apply bg-gradient-to-r from-brand-red to-rose-400 bg-clip-text text-transparent;
-  }
-
   /* Scrollbar personalizado */
   .scrollbar-thin {
     scrollbar-width: thin;
