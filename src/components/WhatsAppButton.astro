@@ -1,7 +1,8 @@
 ---
-import { BOT_WHATSAPP } from '@/config/contact';
+// Temporal: apunta al número de la tienda mientras se desarrolla el bot (volver a BOT_WHATSAPP)
+import { SHOP_PHONE } from '@/config/contact';
 const message  = 'Hola, quiero cotizar un servicio en CH Polarizados';
-const href     = `https://wa.me/${BOT_WHATSAPP}?text=${encodeURIComponent(message)}`;
+const href     = `https://wa.me/${SHOP_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 ---
 
 <!-- Botón flotante de WhatsApp -->
