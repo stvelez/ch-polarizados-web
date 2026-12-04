@@ -1,0 +1,302 @@
+---
+// Política de Tratamiento de Datos Personales y Aviso de Privacidad (Ley 1581 de 2012,
+// Decreto 1377 de 2013 compilado en el Decreto 1074 de 2015). El asistente de WhatsApp enlaza esta
+// página en el primer mensaje de cada conversación.
+import Layout from '@/layouts/Layout.astro';
+
+const VIGENCIA = '2026-12-03';
+const vigenciaLabel = new Date(VIGENCIA + 'T00:00:00').toLocaleDateString('es-CO', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const responsable = {
+  nombre: 'Sandra Yaneth Tenorio Flor',
+  documento: 'C.C. y NIT 34.603.900-6',
+  establecimiento: 'CH Polarizados (sigla CHP)',
+  direccion: 'Carrera 64C # 75A-15, barrio Caribe, Medellín, Antioquia, Colombia',
+  correo: 'infochpolarizados@gmail.com',
+  telefono: '305 400 1112',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://chpolarizados.com/' },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Política de privacidad',
+      item: 'https://chpolarizados.com/privacidad',
+    },
+  ],
+};
+---
+
+<Layout
+  title="Política de Tratamiento de Datos Personales | CH Polarizados"
+  description="Cómo CH Polarizados recolecta, usa y protege sus datos personales, y cómo ejercer sus derechos de conocer, actualizar, rectificar y suprimir su información (Ley 1581 de 2012)."
+  canonical="/privacidad"
+  schema={breadcrumbSchema}
+>
+  <article class="pt-28 pb-16 bg-brand-black">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="mb-8 text-xs text-gray-500" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li><a href="/" class="hover:text-brand-red transition-colors">Inicio</a></li>
+          <li aria-hidden="true">›</li>
+          <li class="text-gray-400" aria-current="page">Política de privacidad</li>
+        </ol>
+      </nav>
+
+      <header class="mb-10">
+        <h1 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mb-5 leading-tight">
+          Política de tratamiento de datos personales
+        </h1>
+        <p class="text-gray-500 text-xs">
+          Vigente desde el <time datetime={VIGENCIA}>{vigenciaLabel}</time>
+        </p>
+        <p class="mt-5 text-gray-400 text-base leading-relaxed">
+          En CH Polarizados cuidamos la información que nos confía. Aquí le contamos qué datos
+          recolectamos, para qué los usamos, con quién los compartimos y cómo puede conocerlos,
+          corregirlos o pedir que los eliminemos.
+        </p>
+      </header>
+
+      <div class="legal">
+        <section id="aviso" class="note" aria-labelledby="aviso-titulo">
+          <strong id="aviso-titulo">Aviso de privacidad</strong>
+          <p>
+            <b>{responsable.nombre}</b> ({responsable.documento}), propietaria del establecimiento
+            <b>{responsable.establecimiento}</b>, con domicilio en {responsable.direccion}, es la
+            responsable del tratamiento de sus datos personales. Los usamos para atender sus
+            consultas, cotizar, prestar y facturar nuestros servicios, agendar citas, hacer
+            seguimiento a sus cotizaciones y garantías, pedirle su opinión y cumplir obligaciones
+            legales. Algunos datos se procesan con proveedores tecnológicos, incluidos servicios de
+            inteligencia artificial, que pueden estar fuera de Colombia.
+          </p>
+          <p class="mt-3">
+            Usted tiene derecho a conocer, actualizar, rectificar y suprimir sus datos, a revocar
+            su autorización y a ser informado sobre su uso. Responder preguntas sobre datos
+            sensibles o de niños, niñas y adolescentes es opcional. Puede ejercer sus derechos
+            escribiendo a <a href={`mailto:${responsable.correo}`}>{responsable.correo}</a> o al
+            WhatsApp {responsable.telefono}. Abajo encuentra la política completa.
+          </p>
+        </section>
+
+        <h2 id="responsable">1. Responsable del tratamiento</h2>
+        <ul>
+          <li><strong>Responsable:</strong> {responsable.nombre}, persona natural, {responsable.documento}.</li>
+          <li><strong>Establecimiento de comercio:</strong> {responsable.establecimiento}.</li>
+          <li><strong>Domicilio:</strong> {responsable.direccion}.</li>
+          <li>
+            <strong>Correo electrónico:</strong>
+            <a href={`mailto:${responsable.correo}`}>{responsable.correo}</a>
+          </li>
+          <li><strong>Teléfono y WhatsApp:</strong> {responsable.telefono}.</li>
+        </ul>
+
+        <h2 id="marco-legal">2. Marco legal y alcance</h2>
+        <p>
+          Esta política cumple la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 (hoy
+          compilado en el Decreto Único Reglamentario 1074 de 2015) y las demás normas que los
+          modifiquen o complementen. Aplica a los datos personales que recolectamos en el local, por
+          WhatsApp, por teléfono, por correo electrónico y a través de nuestro sitio web, de
+          clientes, interesados, proveedores y visitantes.
+        </p>
+
+        <h2 id="definiciones">3. Definiciones</h2>
+        <ul>
+          <li><strong>Titular:</strong> la persona a quien se refieren los datos.</li>
+          <li><strong>Dato personal:</strong> cualquier información que identifica o puede identificar a una persona, como su nombre o su número de celular.</li>
+          <li><strong>Dato sensible:</strong> el que afecta la intimidad o puede generar discriminación, como la salud, la orientación política o religiosa, o los datos biométricos.</li>
+          <li><strong>Tratamiento:</strong> cualquier operación sobre datos personales: recolección, almacenamiento, uso, circulación o supresión.</li>
+          <li><strong>Responsable:</strong> quien decide sobre la base de datos y su tratamiento.</li>
+          <li><strong>Encargado:</strong> quien trata los datos por cuenta del responsable, como un proveedor tecnológico.</li>
+          <li><strong>Autorización:</strong> el consentimiento previo, expreso e informado del titular.</li>
+          <li><strong>Transmisión:</strong> la comunicación de datos a un encargado, dentro o fuera de Colombia, para que los trate por cuenta del responsable.</li>
+        </ul>
+
+        <h2 id="datos">4. Qué datos recolectamos</h2>
+        <ul>
+          <li><strong>Identificación y contacto:</strong> nombre, número de documento o NIT (cuando se requiere para facturar), número de celular y correo electrónico.</li>
+          <li><strong>Datos del vehículo:</strong> tipo, marca, modelo, año y, cuando aplica para el servicio o la garantía, la placa.</li>
+          <li><strong>Datos del servicio:</strong> consultas, cotizaciones, compras, facturas, garantías, citas y observaciones técnicas.</li>
+          <li><strong>Conversaciones:</strong> los mensajes de texto y las notas de voz que nos envía por WhatsApp, y la transcripción de esas notas de voz.</li>
+          <li><strong>Opiniones:</strong> las respuestas a nuestras solicitudes de calificación del servicio.</li>
+        </ul>
+        <p>
+          No pedimos datos sensibles ni datos de niños, niñas o adolescentes. Si alguno llega a
+          compartirse en una conversación, no lo usamos para ninguna finalidad y responder
+          preguntas sobre ellos es siempre opcional. No usamos su voz para identificarlo: las
+          notas de voz solo se transcriben para entender su solicitud.
+        </p>
+
+        <h2 id="finalidades">5. Para qué usamos sus datos</h2>
+        <ol>
+          <li>Atender sus consultas y solicitudes por cualquiera de nuestros canales.</li>
+          <li>Preparar y enviarle cotizaciones, y hacer seguimiento a las cotizaciones vigentes.</li>
+          <li>Agendar, confirmar, reprogramar y recordarle sus citas.</li>
+          <li>Prestar, facturar y cobrar nuestros servicios y productos.</li>
+          <li>Atender garantías, reclamos y servicio posventa.</li>
+          <li>Pedirle su opinión sobre la atención y el servicio recibido.</li>
+          <li>Enviarle información sobre productos, servicios y promociones, solo si nos autoriza expresamente para ello.</li>
+          <li>Cumplir obligaciones legales, contables y tributarias, y atender requerimientos de autoridades.</li>
+          <li>Mejorar nuestra atención con estadísticas internas que no lo identifican.</li>
+        </ol>
+
+        <h2 id="asistente">6. Atención automática por WhatsApp</h2>
+        <p>
+          Nuestro WhatsApp puede ser atendido por <strong>Lumi</strong>, un asistente automático que
+          usa inteligencia artificial para responder preguntas, consultar precios del catálogo y
+          preparar cotizaciones. Lumi se presenta como asistente automático y usted puede pedir en
+          cualquier momento hablar con una persona de nuestro equipo, que continúa la conversación
+          en el mismo chat. Los precios y cotizaciones que entrega Lumi salen de nuestro sistema y
+          el valor final lo confirma un asesor. Lumi no toma decisiones que produzcan efectos
+          jurídicos sobre usted.
+        </p>
+
+        <h2 id="autorizacion">7. Cómo obtenemos su autorización</h2>
+        <p>
+          Le pedimos su autorización antes de recolectar sus datos o al momento de hacerlo: por
+          escrito o de forma verbal en el local, y por WhatsApp, donde le compartimos este aviso en
+          el primer mensaje. Si después de conocerlo continúa la conversación y nos entrega sus
+          datos, esa conducta inequívoca constituye su autorización para las finalidades descritas.
+          El silencio no se entiende como autorización. Conservamos prueba de la autorización. No
+          se requiere autorización para datos de
+          naturaleza pública ni en los demás casos que señala el artículo 10 de la Ley 1581 de
+          2012.
+        </p>
+
+        <h2 id="derechos">8. Sus derechos</h2>
+        <p>Como titular de los datos, usted puede:</p>
+        <ul>
+          <li>Conocer, actualizar y rectificar sus datos personales.</li>
+          <li>Pedir prueba de la autorización que nos otorgó.</li>
+          <li>Ser informado, previa solicitud, sobre el uso que le hemos dado a sus datos.</li>
+          <li>Revocar la autorización y pedir la supresión de sus datos, cuando no exista un deber legal o contractual de conservarlos.</li>
+          <li>Acceder de forma gratuita a sus datos personales.</li>
+          <li>Presentar quejas ante la Superintendencia de Industria y Comercio, después de haber agotado el trámite de consulta o reclamo ante nosotros.</li>
+        </ul>
+        <p>
+          Estos derechos los puede ejercer usted, sus causahabientes, su representante o su
+          apoderado, acreditando su identidad o calidad.
+        </p>
+
+        <h2 id="procedimiento">9. Cómo ejercer sus derechos</h2>
+        <p>
+          Las consultas y los reclamos los atiende directamente la responsable, {responsable.nombre}.
+          Escríbanos a <a href={`mailto:${responsable.correo}`}>{responsable.correo}</a>, al WhatsApp
+          {responsable.telefono} o acérquese al local. Indique su nombre, su número de contacto y lo
+          que solicita.
+        </p>
+        <ul>
+          <li>
+            <strong>Consultas</strong> (conocer qué datos tenemos y cómo los usamos): respondemos en
+            un máximo de diez (10) días hábiles desde que la recibimos. Si no es posible, le
+            informamos el motivo y la respondemos dentro de los cinco (5) días hábiles siguientes.
+          </li>
+          <li>
+            <strong>Reclamos</strong> (corregir, actualizar o suprimir datos, revocar la
+            autorización o señalar un incumplimiento): incluya su identificación, la descripción de
+            los hechos, su dirección o medio de contacto y los documentos que quiera hacer valer. Si
+            el reclamo está incompleto, le pediremos dentro de los cinco (5) días hábiles
+            siguientes que lo complete; si pasan dos (2) meses sin que lo haga, entenderemos que
+            desistió. Respondemos en un máximo de quince (15) días hábiles desde el día siguiente a
+            recibirlo completo. Si no es posible, le informamos el motivo y lo resolvemos dentro de
+            los ocho (8) días hábiles siguientes. Mientras se resuelve, sus datos quedan marcados
+            como «reclamo en trámite».
+          </li>
+        </ul>
+
+        <h2 id="mensajes">10. Mensajes que le enviamos</h2>
+        <p>
+          Las respuestas a lo que usted nos pregunta y las cotizaciones que nos pide se las enviamos
+          en el momento. Los recordatorios de cotizaciones o citas, las solicitudes de opinión y la
+          información comercial o de promociones se envían por WhatsApp, mensaje de texto o correo
+          solo de lunes a viernes entre las 7:00 a.&nbsp;m. y las 7:00 p.&nbsp;m. y los sábados entre
+          las 8:00 a.&nbsp;m. y las 3:00 p.&nbsp;m., nunca domingos ni festivos y no más de una vez
+          al día, como lo exige la Ley 2300 de 2023. Las promociones solo se las enviamos si nos
+          autoriza expresamente. Para dejar de recibir estos mensajes basta con responder «NO» o
+          pedírnoslo por cualquiera de nuestros canales.
+        </p>
+
+        <h2 id="proveedores">11. Con quién compartimos sus datos</h2>
+        <p>
+          No vendemos ni alquilamos sus datos. Para operar usamos proveedores tecnológicos que los
+          tratan por nuestra cuenta, con medidas de seguridad y confidencialidad, entre ellos:
+          WhatsApp Business de Meta (mensajería), OpenAI (inteligencia artificial del asistente y
+          transcripción de notas de voz), Railway (servidores donde funciona nuestro sistema),
+          Google (correo y mapas) y Cloudflare (sitio web). Algunos de estos proveedores tienen sus
+          servidores fuera de Colombia, principalmente en Estados Unidos, por lo que sus datos
+          pueden ser objeto de transmisión internacional en los términos de la Ley 1581 de 2012 y
+          sus decretos reglamentarios. Estos proveedores actúan como encargados del tratamiento bajo
+          sus condiciones de procesamiento de datos, que establecen medidas de seguridad y
+          confidencialidad, y Estados Unidos figura entre los países con nivel adecuado de
+          protección según la Superintendencia de Industria y Comercio. El servicio de inteligencia
+          artificial lo usamos en una modalidad en la que, según las condiciones del proveedor, sus
+          datos no se usan para entrenar sus modelos. También podemos entregar datos a autoridades
+          que los soliciten en ejercicio de sus funciones legales.
+        </p>
+
+        <h2 id="seguridad">12. Seguridad y conservación</h2>
+        <p>
+          Adoptamos medidas técnicas, humanas y administrativas para proteger sus datos contra
+          adulteración, pérdida, consulta, uso o acceso no autorizado, como el acceso restringido
+          con usuario y contraseña, claves de acceso cifradas y copias de seguridad. Conservamos
+          sus datos mientras sean necesarios para las finalidades descritas y durante el tiempo que
+          exijan las normas contables, tributarias y comerciales. Las notas de voz se conservan solo
+          el tiempo necesario para transcribirlas y atender su solicitud. Después eliminamos los
+          datos o los anonimizamos.
+        </p>
+
+        <h2 id="cambios">13. Cambios a esta política</h2>
+        <p>
+          Si hacemos cambios sustanciales en esta política, los publicaremos en esta misma página
+          antes de aplicarlos y, cuando corresponda, le pediremos una nueva autorización. Esta
+          versión rige desde el <time datetime={VIGENCIA}>{vigenciaLabel}</time>. Las bases de
+          datos se mantendrán vigentes mientras sean necesarias para las finalidades descritas.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .legal {
+    @apply text-gray-300 text-sm leading-relaxed;
+  }
+  .legal > * + * {
+    @apply mt-4;
+  }
+  .legal h2 {
+    @apply font-display font-black text-2xl text-white mt-10 mb-4;
+  }
+  .legal strong,
+  .legal b {
+    @apply text-white font-semibold;
+  }
+  .legal a {
+    @apply text-brand-red underline underline-offset-2 hover:text-white transition-colors;
+  }
+  .legal ul {
+    @apply list-disc pl-5 space-y-2;
+  }
+  .legal ol {
+    @apply list-decimal pl-5 space-y-2;
+  }
+  .legal li::marker {
+    @apply text-brand-red;
+  }
+  .legal .note {
+    @apply bg-brand-red/10 border border-brand-red/30 rounded-xl p-5;
+  }
+  .legal .note > strong {
+    @apply block mb-2;
+  }
+  .legal .note p {
+    @apply text-gray-300 text-xs leading-relaxed;
+  }
+</style>
