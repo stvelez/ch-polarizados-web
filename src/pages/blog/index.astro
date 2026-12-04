@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import MapSection from '@/components/MapSection.astro';
+import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
 import { blogPosts } from '@/data/blog';
 
 const breadcrumbSchema = {
@@ -24,70 +25,61 @@ function formatDate(dateStr: string) {
   canonical="/blog"
   schema={breadcrumbSchema}
 >
-  <!-- Hero simple -->
-  <section class="pt-28 pb-16 bg-brand-black">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto">
-        <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Blog</span>
-        <h1 class="font-display font-black text-4xl sm:text-5xl text-white mt-3 mb-4">
-          Consejos y Guías
-        </h1>
-        <p class="text-gray-400 text-base">
-          Todo lo que necesitas saber sobre polarizado de carros, sonido y eléctrico automotriz en Medellín.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Artículos -->
-  <section class="py-16 bg-brand-dark">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="space-y-6">
-        {blogPosts.map(post => (
-          <article class="bg-brand-card border border-brand-border rounded-2xl p-7 hover:border-brand-red/30 transition-colors group">
-            <a href={`/blog/${post.slug}/`} class="block">
-              <div class="flex items-center gap-3 mb-3">
-                <span class="text-brand-red text-xs font-bold uppercase tracking-widest">{post.category}</span>
-                <span class="text-gray-600 text-xs">·</span>
-                <span class="text-gray-500 text-xs">{post.readTime} de lectura</span>
-                <span class="text-gray-600 text-xs">·</span>
-                <time class="text-gray-500 text-xs" datetime={post.date}>{formatDate(post.date)}</time>
-              </div>
-              <h2 class="font-display font-black text-xl sm:text-2xl text-white mb-3 group-hover:text-brand-red transition-colors">
-                {post.title}
-              </h2>
-              <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                {post.description}
-              </p>
-              <span class="text-brand-red text-sm font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                Leer artículo
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
-              </span>
-            </a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-14 bg-brand-black border-t border-brand-border">
-    <div class="max-w-2xl mx-auto px-4 text-center">
-      <p class="text-gray-400 text-sm mb-6">
-        ¿Tienes dudas sobre cuál servicio necesitas? Escríbenos y te asesoramos gratis.
+  <section class="chapter pt-32 sm:pt-40 pb-16 lg:pb-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <h1 class="section-title text-[clamp(1.9rem,5vw,3.5rem)] [overflow-wrap:anywhere]">
+        Consejos y <em>guías</em>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-brand-muted">
+        Todo lo que necesitas saber sobre polarizado de carros, sonido y eléctrico automotriz en
+        Medellín.
       </p>
-      <a
-        href="https://wa.me/573054001112?text=Hola,%20leí%20el%20blog%20y%20tengo%20una%20consulta"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white font-bold px-7 py-3.5 rounded-xl transition-all hover:scale-105"
-      >
-        Consultar gratis por WhatsApp
-      </a>
+
+      <ul class="mt-14 border-t border-white/15">
+        {
+          blogPosts.map((post) => (
+            <li class="border-b border-white/10">
+              <a href={`/blog/${post.slug}/`} class="post-row group block py-8 sm:py-10">
+                <h2 class="font-display font-light text-[clamp(1.05rem,2.4vw,1.45rem)] leading-snug tracking-[0.03em] text-white transition-colors group-hover:text-brand-red-text [text-wrap:balance]">
+                  {post.title}
+                </h2>
+                <p class="mt-3 max-w-[60ch] text-base leading-relaxed text-brand-muted [text-wrap:pretty]">
+                  {post.description}
+                </p>
+                <p class="mt-4 text-xs tracking-wide text-brand-subtle">
+                  {post.category} · {post.readTime} de lectura ·{' '}
+                  <time datetime={post.date}>{formatDate(post.date)}</time>
+                </p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter chapter--alt py-20 lg:py-28">
+    <div class="mx-auto max-w-2xl px-4 text-center" data-reveal>
+      <h2 class="section-title text-[clamp(1.4rem,3.4vw,2.5rem)]">
+        ¿Dudas sobre qué <em>servicio</em> necesitas?
+      </h2>
+      <p class="section-desc mt-5">Escríbenos y te asesoramos gratis.</p>
+      <div class="mt-8">
+        <CtaWhatsApp
+          size="lg"
+          label="Consultar gratis por WhatsApp"
+          message="Hola, leí el blog y tengo una consulta"
+        />
+      </div>
     </div>
   </section>
 
   <MapSection />
 </Layout>
+
+<style>
+  .post-row:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+  }
+</style>

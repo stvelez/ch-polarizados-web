@@ -1,0 +1,384 @@
+---
+// Cabecera de página de servicio: misma familia que el hero de portada (foto/clip del servicio,
+// viñeta, luz roja de marca, título Unbounded ligero en mayúsculas), pero estática: un solo
+// capítulo, sin carrusel. Asoma la sección siguiente al pie (100svh − peek).
+// Se sube bajo el header fijo con margen negativo (el Header deja un espaciador en páginas internas).
+import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
+import { heroChapters } from '@/data/chapters';
+
+interface Enlace {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  /** id del capítulo en chapters.ts: polarizado | sonido | alarmas | camaras | electrico */
+  servicio: 'polarizado' | 'sonido' | 'alarmas' | 'camaras' | 'electrico';
+  /** Parte inicial del H1 (texto plano) */
+  title: string;
+  /** Palabra(s) de acento del H1, se pintan en rojo de texto (sólido, nunca degradado) */
+  accent?: string;
+  /** Resto del H1 tras el acento (opcional) */
+  titleEnd?: string;
+  /** Una línea de beneficio bajo el título */
+  benefit: string;
+  /** Mensaje prellenado de WhatsApp ("Hola, quiero cotizar …") */
+  message: string;
+  ctaLabel?: string;
+  /** Botón secundario (ghost), normalmente un ancla dentro de la página */
+  ghost?: Enlace;
+  /** Enlaces rápidos a anclas de la página (barra inferior, como las pestañas del hero) */
+  links?: Enlace[];
+  /** Nombre corto para la miga de pan visual */
+  crumb: string;
+}
+
+const {
+  servicio,
+  title,
+  accent,
+  titleEnd,
+  benefit,
+  message,
+  ctaLabel = 'Cotizar por WhatsApp',
+  ghost,
+  links = [],
+  crumb,
+} = Astro.props;
+
+// Fotos por servicio (mismas que usan Hero y Services)
+const fotos: Record<string, { base: string; anchos: [number, number] }> = {
+  polarizado: { base: '/images/hero/polarizado', anchos: [800, 1600] },
+  sonido: { base: '/images/services/sonido', anchos: [800, 1200] },
+  alarmas: { base: '/images/hero/alarmas', anchos: [800, 1600] },
+  camaras: { base: '/images/services/camaras', anchos: [800, 1200] },
+  electrico: { base: '/images/hero/electrico', anchos: [800, 1600] },
+};
+const f = fotos[servicio];
+const srcset = (fmt: 'avif' | 'webp') =>
+  `${f.base}-${f.anchos[0]}.${fmt} ${f.anchos[0]}w, ${f.base}-${f.anchos[1]}.${fmt} ${f.anchos[1]}w`;
+const video = heroChapters.find((c) => c.id === servicio)?.video;
+---
+
+<section class="svh" aria-labelledby="svh-title" data-svh>
+  <div class="svh-bg" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset={srcset('avif')} sizes="100vw" />
+      <source type="image/webp" srcset={srcset('webp')} sizes="100vw" />
+      <img
+        class="svh-img"
+        src={`${f.base}-${f.anchos[1]}.webp`}
+        alt=""
+        width="1600"
+        height="900"
+        sizes="100vw"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
+    </picture>
+    {
+      video && (
+        <video
+          class="svh-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          tabindex="-1"
+          data-svh-video
+          data-mp4={video.mp4}
+          data-webm={video.webm}
+        />
+      )
+    }
+  </div>
+  <div class="svh-scrim" aria-hidden="true"></div>
+  <div class="svh-light" aria-hidden="true"></div>
+
+  <nav class="svh-crumb" aria-label="Miga de pan">
+    <ol>
+      <li><a href="/">Inicio</a></li>
+      <li aria-hidden="true">/</li>
+      <li><span aria-current="page">{crumb}</span></li>
+    </ol>
+  </nav>
+
+  <div class="svh-content">
+    <h1 id="svh-title" class="svh-title">
+      {title}
+      {accent && <em>{accent}</em>}
+      {titleEnd}
+    </h1>
+    <p class="svh-benefit">{benefit}</p>
+    <div class="svh-actions">
+      <CtaWhatsApp size="lg" label={ctaLabel} message={message} />
+      {
+        ghost && (
+          <a class="cta cta--lg cta--ghost svh-ghost" href={ghost.href}>
+            {ghost.label}
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 4v15m-5-5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    links.length > 0 && (
+      <nav class="svh-links" aria-label={`Secciones de ${crumb.toLowerCase()}`}>
+        {links.map((l) => (
+          <a href={l.href}>{l.label}</a>
+        ))}
+      </nav>
+    )
+  }
+</section>
+
+<script>
+  // Clip de movimiento: solo con movimiento permitido y sin ahorro de datos.
+  // El póster/foto queda debajo; el video aparece con fundido cuando ya reproduce.
+  const v = document.querySelector<HTMLVideoElement>('[data-svh-video]');
+  const conn = (navigator as any).connection;
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ahorro = !!conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? '');
+  if (v && !reducir && !ahorro) {
+    const { mp4, webm } = v.dataset;
+    if (webm && v.canPlayType('video/webm; codecs="vp9"')) v.src = webm;
+    else if (mp4) v.src = mp4;
+    v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true });
+    v.play().catch(() => {});
+  }
+</script>
+
+<style>
+  .svh {
+    --hh: 4rem; /* alto del header fijo */
+    --peek: 3rem; /* lo que asoma de la sección siguiente */
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: calc(var(--hh) * -1); /* anula el espaciador del Header: la foto va bajo él */
+    height: calc(100svh - var(--peek));
+    min-height: 34rem;
+    max-height: 62rem;
+    overflow: hidden;
+    background: #0a0a0a;
+    color: #fff;
+  }
+  @media (min-width: 768px) {
+    .svh {
+      --peek: 4.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .svh {
+      --hh: 5rem;
+    }
+  }
+
+  .svh-bg,
+  .svh-bg picture,
+  .svh-img,
+  .svh-video,
+  .svh-scrim,
+  .svh-light {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .svh-bg {
+    z-index: -3;
+  }
+  .svh-img,
+  .svh-video {
+    object-fit: cover;
+  }
+  .svh-video {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .svh-video.is-ready {
+    opacity: 1;
+  }
+  @media (max-width: 767.98px) {
+    .svh-img,
+    .svh-video {
+      object-position: 62% 50%;
+    }
+  }
+  /* Viñeta: mismo scrim que el hero de portada (legibilidad AA del texto centrado) */
+  .svh-scrim {
+    z-index: -2;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 52%, rgba(10, 10, 10, 0.72), transparent 80%),
+      linear-gradient(
+        to bottom,
+        rgba(10, 10, 10, 0.65),
+        transparent 26%,
+        transparent 52%,
+        rgba(10, 10, 10, 0.94)
+      );
+  }
+  /* Luz roja de marca: halo bajo + filete inferior centrado (une con el .chapter siguiente) */
+  .svh-light {
+    z-index: -1;
+    background: radial-gradient(ellipse 55% 38% at 50% 108%, rgba(197, 0, 44, 0.34), transparent 70%);
+    pointer-events: none;
+  }
+
+  .svh-crumb {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--hh) + 1rem);
+    left: 1rem;
+    right: 1rem;
+  }
+  @media (min-width: 768px) {
+    .svh-crumb {
+      left: 2.5rem;
+      right: 2.5rem;
+    }
+  }
+  .svh-crumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 600 0.7rem/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #d4d4d8;
+  }
+  .svh-crumb a {
+    color: #d4d4d8;
+    text-decoration: none;
+    padding: 0.4rem 0;
+    transition: color 0.2s;
+  }
+  .svh-crumb a:hover {
+    color: #fff;
+  }
+  .svh-crumb [aria-current] {
+    color: #fff;
+  }
+  .svh-crumb a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .svh-content {
+    position: relative;
+    max-width: 72rem;
+    padding: calc(var(--hh) + 2.5rem) 1.25rem 5.5rem;
+    text-align: center;
+  }
+  .svh-title {
+    margin: 0;
+    font-family: 'Unbounded', Montserrat, system-ui, sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    font-size: clamp(1.55rem, 0.5rem + 4.2vw, 4.25rem);
+    line-height: 1.12;
+    letter-spacing: 0.16em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    color: #fff;
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+  }
+  .svh-title em {
+    font-style: normal;
+    color: #ff4d6d;
+  }
+  .svh-benefit {
+    margin: 1.25rem auto 2rem;
+    max-width: 38rem;
+    font: 400 clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem) / 1.6 Inter, system-ui, sans-serif;
+    color: #e4e4e7;
+    text-shadow: 0 1px 16px rgba(0, 0, 0, 0.7);
+    text-wrap: pretty;
+  }
+  .svh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .svh-ghost {
+    backdrop-filter: blur(6px);
+  }
+  /* Móvil: etiquetas largas ("Cotizar cámara o sensores") en una sola línea */
+  @media (max-width: 479.98px) {
+    .svh-actions :global(.cta) {
+      padding: 0 1.2rem;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+  }
+
+  /* Barra inferior de anclas: misma voz que las pestañas del hero */
+  .svh-links {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 1.25rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    padding: 0 5.5rem 0 1rem; /* deja libre el botón flotante de WhatsApp */
+  }
+  @media (min-width: 768px) {
+    .svh-links {
+      padding: 0 6.5rem;
+      bottom: 1.75rem;
+    }
+  }
+  .svh-links a {
+    position: relative;
+    padding: 0.6rem 0;
+    font: 600 0.7rem/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #d4d4d8;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .svh-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.15rem;
+    height: 1px;
+    background: #c5002c;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .svh-links a:hover {
+    color: #fff;
+  }
+  .svh-links a:hover::after {
+    transform: scaleX(1);
+  }
+  .svh-links a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  @media (max-width: 479.98px) {
+    .svh-links {
+      display: none; /* en móvil manda el CTA; las secciones están a un scroll */
+    }
+  }
+</style>

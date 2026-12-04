@@ -1,0 +1,119 @@
+---
+// Layout de artículo del blog: envuelve Layout.astro, centraliza el estilo de prosa (.prose-ch),
+// las migas de pan, los metadatos, el cierre de WhatsApp y los artículos relacionados.
+import Layout from '@/layouts/Layout.astro';
+import '@/styles/prose.css';
+import MapSection from '@/components/MapSection.astro';
+import ServiceClose from '@/components/servicio/ServiceClose.astro';
+
+interface Related {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string; // <title> SEO
+  description: string;
+  canonical: string;
+  schema: object;
+  h1: string;
+  crumb: string; // texto corto de la miga de pan
+  category: string;
+  readTime: string; // "5 min"
+  date: string; // ISO yyyy-mm-dd
+  lead: string;
+  ctaTitle: string;
+  ctaDesc?: string;
+  ctaMessage: string;
+  ctaLabel?: string;
+  related: Related[];
+}
+
+const {
+  title,
+  description,
+  canonical,
+  schema,
+  h1,
+  crumb,
+  category,
+  readTime,
+  date,
+  lead,
+  ctaTitle,
+  ctaDesc,
+  ctaMessage,
+  ctaLabel,
+  related,
+} = Astro.props;
+
+const dateLabel = new Date(date + 'T00:00:00').toLocaleDateString('es-CO', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout title={title} description={description} canonical={canonical} schema={schema}>
+  <article class="chapter pt-28 sm:pt-32 pb-16 lg:pb-20">
+    <div class="mx-auto px-4 sm:px-6 post-col">
+      <nav class="mb-10 text-xs text-brand-subtle" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <li><a href="/" class="crumb">Inicio</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/blog/" class="crumb">Blog</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-brand-muted" aria-current="page">{crumb}</li>
+        </ol>
+      </nav>
+
+      <header class="mb-12 pb-10 border-b border-white/10">
+        <h1 class="post-title">{h1}</h1>
+        <p class="mt-5 text-xs text-brand-subtle tracking-wide">
+          {category} · {readTime} de lectura · <time datetime={date}>{dateLabel}</time>
+        </p>
+        <p class="mt-8 text-lg leading-[1.7] text-brand-muted">{lead}</p>
+      </header>
+
+      <div class="prose-ch">
+        <slot />
+      </div>
+
+      <nav class="mt-16 pt-8 border-t border-white/10" aria-label="Artículos relacionados">
+        <p class="text-xs uppercase tracking-[0.18em] text-brand-subtle mb-3">
+          Artículos relacionados
+        </p>
+        <ul class="related">
+          {
+            related.map((r) => (
+              <li>
+                <a href={r.href}>{r.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </article>
+
+  <ServiceClose title={ctaTitle} desc={ctaDesc} message={ctaMessage} ctaLabel={ctaLabel} />
+
+  <MapSection />
+</Layout>
+
+<style is:global>
+  /* Relacionados */
+  .related li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .related a {
+    display: block;
+    padding: 0.85rem 0;
+    color: #d4d4d8;
+    font-size: 0.9375rem;
+    transition: color 0.2s;
+  }
+  .related a:hover {
+    color: #ff4d6d;
+  }
+</style>

@@ -1,0 +1,217 @@
+---
+// Variante de un servicio (p. ej. Nanocerámica, HD, Paquete Pro): fila editorial, no tarjeta.
+// Izquierda: nombre (h3 Unbounded), etiqueta opcional, descripción, cifras en <dl> y CTA.
+// Derecha: lo que incluye, en lista con filetes finos. Las variantes se apilan separadas por filete.
+// Úsala dentro de un <section class="chapter ..."> con ServiceSectionHead.
+import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
+
+interface Spec {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  /** Ancla de la variante (p. ej. "nanoceramica"): se conserva para enlaces internos */
+  id: string;
+  name: string;
+  /** Etiqueta corta junto al nombre ("Premium", "Popular"). Sin emojis */
+  tag?: string;
+  description: string;
+  specs?: Spec[];
+  features: string[];
+  /** Título de la lista de características */
+  featuresTitle?: string;
+  ctaLabel: string;
+  message: string;
+  /** Primera variante del grupo: sin filete superior */
+  first?: boolean;
+}
+
+const {
+  id,
+  name,
+  tag,
+  description,
+  specs = [],
+  features,
+  featuresTitle = 'Qué incluye',
+  ctaLabel,
+  message,
+  first = false,
+} = Astro.props;
+---
+
+<article
+  id={id}
+  class:list={['svv scroll-mt-24 lg:scroll-mt-28', first && 'svv--first']}
+  aria-labelledby={`${id}-name`}
+>
+  <div class="svv-main" data-reveal>
+    <div class="svv-head">
+      <h3 id={`${id}-name`} class="svv-name font-display">{name}</h3>
+      {tag && <span class="svv-tag">{tag}</span>}
+    </div>
+    <p class="svv-desc">{description}</p>
+
+    {
+      specs.length > 0 && (
+        <dl class="svv-specs">
+          {specs.map((s) => (
+            <div class="svv-spec">
+              <dt>{s.label}</dt>
+              <dd class="font-numeric">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    <CtaWhatsApp label={ctaLabel} message={message} class="svv-cta" />
+  </div>
+
+  <div class="svv-side" data-reveal>
+    <p class="svv-side-title">{featuresTitle}</p>
+    <ul class="svv-list">
+      {
+        features.map((f) => (
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>{f}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
+
+<style>
+  .svv {
+    display: grid;
+    gap: 2.5rem;
+    padding: 3.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .svv--first {
+    border-top: 0;
+    padding-top: 0;
+  }
+  @media (min-width: 1024px) {
+    .svv {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: 5rem;
+      padding: 4.5rem 0;
+    }
+    .svv--first {
+      padding-top: 0;
+    }
+  }
+
+  .svv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .svv-name {
+    margin: 0;
+    font-weight: 300;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 1rem + 1.9vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: 0.08em;
+    color: #fff;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .svv-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.6rem;
+    padding: 0 0.75rem;
+    border: 1px solid rgba(255, 77, 109, 0.55);
+    border-radius: 999px;
+    font: 600 0.72rem/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ff4d6d;
+  }
+  .svv-desc {
+    max-width: 60ch;
+    margin: 0 0 2rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #a1a1aa;
+    text-wrap: pretty;
+  }
+
+  /* Cifras: filetes, sin cajas grises */
+  .svv-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 2.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  @media (min-width: 640px) {
+    .svv-specs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .svv-spec {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: 1.1rem 1rem 1.1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .svv-spec dt {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: #8a8a93;
+  }
+  .svv-spec dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.4rem);
+    line-height: 1.15;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .svv-side-title {
+    margin: 0 0 0.75rem;
+    font: 600 0.7rem/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #a1a1aa;
+  }
+  @media (min-width: 1024px) {
+    .svv-side {
+      padding-top: 0.5rem;
+    }
+  }
+  .svv-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .svv-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #e4e4e7;
+  }
+  .svv-list svg {
+    flex: none;
+    margin-top: 0.2rem;
+    color: #ff4d6d;
+  }
+</style>

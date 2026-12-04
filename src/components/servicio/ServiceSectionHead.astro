@@ -1,0 +1,43 @@
+---
+// Encabezado de sección de servicio: .section-title (Unbounded 300 mayúsculas) con acento en <em>
+// y .section-desc. Sin eyebrow/kicker (decisión del dueño).
+interface Props {
+  id?: string;
+  title: string;
+  accent?: string;
+  titleEnd?: string;
+  desc?: string;
+  align?: 'left' | 'center';
+  /** Tamaño reducido para secciones secundarias */
+  compact?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  title,
+  accent,
+  titleEnd,
+  desc,
+  align = 'left',
+  compact = false,
+  class: extra = '',
+} = Astro.props;
+const centro = align === 'center';
+---
+
+<header class:list={['mb-10 lg:mb-14', centro ? 'text-center mx-auto max-w-3xl' : 'max-w-3xl', extra]} data-reveal>
+  <h2
+    id={id}
+    class:list={[
+      'section-title [overflow-wrap:anywhere]',
+      compact && 'text-[clamp(1.6rem,3.4vw,2.75rem)]',
+      desc && 'mb-5',
+    ]}
+  >
+    {title}
+    {accent && <em>{accent}</em>}
+    {titleEnd}
+  </h2>
+  {desc && <p class:list={['section-desc [text-wrap:pretty]', !centro && '!mx-0']}>{desc}</p>}
+</header>

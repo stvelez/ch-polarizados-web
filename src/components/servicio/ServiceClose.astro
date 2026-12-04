@@ -1,0 +1,54 @@
+---
+// Cierre de página de servicio: título con acento, una línea y CTA de WhatsApp grande.
+// Enlace ghost opcional (otro servicio, blog, volver a servicios). Luz roja más presente.
+import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
+
+interface Props {
+  title: string;
+  accent?: string;
+  titleEnd?: string;
+  desc?: string;
+  message: string;
+  ctaLabel?: string;
+  ghost?: { label: string; href: string };
+}
+
+const {
+  title,
+  accent,
+  titleEnd,
+  desc,
+  message,
+  ctaLabel = 'Cotizar por WhatsApp',
+  ghost,
+} = Astro.props;
+---
+
+<section class="chapter svc-close py-24 lg:py-32" aria-labelledby="cierre-heading">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center" data-reveal>
+    <h2 id="cierre-heading" class="section-title text-[clamp(1.6rem,4vw,3.25rem)] [overflow-wrap:anywhere]">
+      {title}
+      {accent && <em>{accent}</em>}
+      {titleEnd}
+    </h2>
+    {desc && <p class="section-desc mt-5">{desc}</p>}
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <CtaWhatsApp size="lg" label={ctaLabel} message={message} />
+      {
+        ghost && (
+          <a class="cta cta--lg cta--ghost" href={ghost.href}>
+            {ghost.label}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc-close {
+    background-image:
+      radial-gradient(ellipse 50% 70% at 50% 100%, rgba(197, 0, 44, 0.16), transparent 70%),
+      radial-gradient(ellipse 60% 220px at 50% 0, rgba(197, 0, 44, 0.1), transparent 100%);
+  }
+</style>

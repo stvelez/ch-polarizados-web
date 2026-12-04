@@ -10,8 +10,8 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: 'cuanto-cuesta-polarizar-carro-medellin',
-    title: '¿Cuánto cuesta polarizar un carro en Medellín? Precios 2026',
-    description: 'Conoce los precios actualizados del polarizado de carros en Medellín. Comparamos polarizado básico, HD y nanocerámica para que elijas según tu presupuesto.',
+    title: '¿Cuánto cuesta polarizar un carro en Medellín? Qué define el precio',
+    description: 'Qué define el precio del polarizado de un carro en Medellín: tipo de película, tamaño del vehículo y número de vidrios. Cotiza gratis por WhatsApp.',
     date: '2026-03-01',
     readTime: '5 min',
     category: 'Polarizado',

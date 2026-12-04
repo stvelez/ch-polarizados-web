@@ -1,6 +1,9 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import Hero from '@/components/Hero.astro';
+import ServiceHero from '@/components/servicio/ServiceHero.astro';
+import ServiceSectionHead from '@/components/servicio/ServiceSectionHead.astro';
+import ServiceVariant from '@/components/servicio/ServiceVariant.astro';
+import ServiceClose from '@/components/servicio/ServiceClose.astro';
 import FAQ from '@/components/FAQ.astro';
 import Gallery from '@/components/Gallery.astro';
 import Testimonials from '@/components/Testimonials.astro';
@@ -86,241 +89,144 @@ const serviceSchema = {
   canonical="/polarizados"
   schema={[serviceSchema, breadcrumbSchema] as any}
 >
-  <!-- Hero -->
-  <Hero
-    badge="Servicio especializado"
+  <!-- Preload del LCP: foto del servicio -->
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="/images/hero/polarizado-800.avif 800w, /images/hero/polarizado-1600.avif 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
+  <!-- Cabecera del servicio (misma familia que el hero de portada) -->
+  <ServiceHero
+    servicio="polarizado"
+    crumb="Polarizado"
     title="Polarizado de"
-    subtitle="Vehículos en Medellín"
-    description="Protege tu vehículo del calor y los rayos UV con la mejor tecnología en películas de control solar. Instalación profesional con garantía por escrito."
+    accent="vehículos"
+    titleEnd="en Medellín"
+    benefit="Protege tu vehículo del calor y los rayos UV con la mejor tecnología en películas de control solar. Instalación profesional con garantía por escrito."
     ctaLabel="Cotizar polarizado"
-    ctaHref="https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20un%20polarizado"
-    stats={[
-      { value: '99%', label: 'Bloqueo rayos UV' },
-      { value: '60%', label: 'Rechazo de calor' },
-      { value: '5★',  label: 'Satisfacción' },
+    message="Hola, quiero cotizar un polarizado"
+    ghost={{ label: 'Ver tipos', href: '#tipos' }}
+    links={[
+      { label: 'Nanocerámica', href: '#nanoceramica' },
+      { label: 'HD', href: '#hd' },
+      { label: 'Película de seguridad', href: '#seguridad' },
     ]}
   />
 
   <!-- Tipos de polarizado -->
-  <section class="py-20 lg:py-28 bg-brand-dark">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Tipos disponibles</span>
-        <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
-          ¿Qué tipo de polarizado necesitas?
-        </h2>
-        <p class="text-gray-400 text-base max-w-xl mx-auto">
-          Te asesoramos para encontrar la opción que mejor se adapte a tu vehículo, clima y presupuesto.
-        </p>
-      </div>
+  <section id="tipos" class="chapter py-20 lg:py-28 scroll-mt-20" aria-labelledby="tipos-heading">
+    <div class="section-container">
+      <ServiceSectionHead
+        id="tipos-heading"
+        title="¿Qué tipo de polarizado"
+        accent="necesitas?"
+        desc="Te asesoramos para encontrar la opción que mejor se adapte a tu vehículo, clima y presupuesto."
+      />
 
-      <div class="space-y-8">
+      <ServiceVariant
+        first
+        id="nanoceramica"
+        name="Polarizado Nanocerámica"
+        tag="Premium"
+        description="La solución más avanzada del mercado. Fabricada con partículas cerámicas de nanotecnología que rechazan el calor y los rayos UV sin contener metal, por lo que no interfiere con señales de GPS, radio ni sistemas de peaje electrónico."
+        specs={[
+          { label: 'Bloqueo UV', value: '99%' },
+          { label: 'Rechazo calor', value: 'Hasta 60%' },
+          { label: 'Garantía', value: '5 años' },
+          { label: 'Interferencia señal', value: 'Ninguna' },
+        ]}
+        features={[
+          'No interfiere con GPS, Bluetooth ni señales de celular',
+          'Reduce drásticamente el calor interior del vehículo',
+          'Protección máxima contra rayos UV y UVB',
+          'Mayor vida útil que películas convencionales',
+          'Disponible en diferentes porcentajes de oscuridad',
+          'No se decolora ni amarilla con el tiempo',
+          'Instalación limpia y garantía por escrito',
+        ]}
+        ctaLabel="Cotizar nanocerámica"
+        message="Hola, quiero cotizar el polarizado nanocerámica"
+      />
 
-        <!-- Nanocerámica -->
-        <div id="nanoceramica" class="bg-brand-card border border-brand-border rounded-2xl p-8 lg:p-10 scroll-mt-24">
-          <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
-            <div>
-              <div class="flex items-center gap-3 mb-4">
-                <span class="text-3xl">🌟</span>
-                <span class="bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full">Premium</span>
-              </div>
-              <h3 class="font-display font-black text-2xl sm:text-3xl text-white mb-4">
-                Polarizado Nanocerámica
-              </h3>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                La solución más avanzada del mercado. Fabricada con partículas cerámicas de nanotecnología
-                que rechazan el calor y los rayos UV sin contener metal, por lo que no interfiere con señales de
-                GPS, radio ni sistemas de peaje electrónico.
-              </p>
-              <div class="grid grid-cols-2 gap-4 mb-6">
-                {[
-                  { label: 'Bloqueo UV', value: '99%' },
-                  { label: 'Rechazo calor', value: 'Hasta 60%' },
-                  { label: 'Garantía', value: '5 años' },
-                  { label: 'Interferencia señal', value: 'Ninguna' },
-                ].map(({ label, value }) => (
-                  <div class="bg-brand-black rounded-xl p-4">
-                    <div class="text-brand-red font-bold text-lg">{value}</div>
-                    <div class="text-gray-400 text-xs">{label}</div>
-                  </div>
-                ))}
-              </div>
-              <a
-                href="https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20el%20polarizado%20nanocer%C3%A1mica"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm px-6 py-3 rounded-xl transition-all hover:scale-105"
-              >
-                Cotizar Nanocerámica
-              </a>
-            </div>
-            <div class="mt-8 lg:mt-0">
-              <ul class="space-y-3">
-                {[
-                  'No interfiere con GPS, Bluetooth ni señales de celular',
-                  'Reduce drásticamente el calor interior del vehículo',
-                  'Protección máxima contra rayos UV y UVB',
-                  'Mayor vida útil que películas convencionales',
-                  'Disponible en diferentes porcentajes de oscuridad',
-                  'No se decolora ni amarilla con el tiempo',
-                  'Instalación limpia y garantía por escrito',
-                ].map(feature => (
-                  <li class="flex items-start gap-3 text-sm text-gray-300">
-                    <svg class="w-5 h-5 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+      <ServiceVariant
+        id="hd"
+        name="Polarizado HD"
+        tag="Popular"
+        description="Nuestra opción más popular. Excelente relación calidad-precio con alta claridad visual, protección UV completa y reducción considerable del calor. Ideal para la mayoría de vehículos y presupuestos."
+        specs={[
+          { label: 'Bloqueo UV', value: '99%' },
+          { label: 'Rechazo calor', value: 'Hasta 40%' },
+          { label: 'Garantía', value: '3 años' },
+          { label: 'Relación calidad-precio', value: 'Excelente' },
+        ]}
+        features={[
+          'Protección UV 99% para piel y tapicería',
+          'Reducción de calor interior hasta el 40%',
+          'Alta claridad óptica sin distorsión',
+          'Acabado uniforme y profesional',
+          'Múltiples tonos de oscuridad disponibles',
+          'Instalación rápida en 2 a 4 horas',
+          'Garantía de 3 años por escrito',
+        ]}
+        ctaLabel="Cotizar polarizado HD"
+        message="Hola, quiero cotizar el polarizado HD"
+      />
 
-        <!-- HD -->
-        <div id="hd" class="bg-brand-card border border-brand-border rounded-2xl p-8 lg:p-10 scroll-mt-24">
-          <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
-            <div>
-              <div class="flex items-center gap-3 mb-4">
-                <span class="text-3xl">🪟</span>
-                <span class="bg-brand-card border border-brand-border text-gray-300 text-xs font-semibold px-3 py-1 rounded-full">Popular</span>
-              </div>
-              <h3 class="font-display font-black text-2xl sm:text-3xl text-white mb-4">
-                Polarizado HD
-              </h3>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                Nuestra opción más popular. Excelente relación calidad-precio con alta claridad visual,
-                protección UV completa y reducción considerable del calor. Ideal para la mayoría de vehículos
-                y presupuestos.
-              </p>
-              <div class="grid grid-cols-2 gap-4 mb-6">
-                {[
-                  { label: 'Bloqueo UV', value: '99%' },
-                  { label: 'Rechazo calor', value: 'Hasta 40%' },
-                  { label: 'Garantía', value: '3 años' },
-                  { label: 'Relación c/p', value: 'Excelente' },
-                ].map(({ label, value }) => (
-                  <div class="bg-brand-black rounded-xl p-4">
-                    <div class="text-brand-red font-bold text-lg">{value}</div>
-                    <div class="text-gray-400 text-xs">{label}</div>
-                  </div>
-                ))}
-              </div>
-              <a
-                href="https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20el%20polarizado%20HD"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm px-6 py-3 rounded-xl transition-all hover:scale-105"
-              >
-                Cotizar Polarizado HD
-              </a>
-            </div>
-            <div class="mt-8 lg:mt-0">
-              <ul class="space-y-3">
-                {[
-                  'Protección UV 99% para piel y tapicería',
-                  'Reducción de calor interior hasta el 40%',
-                  'Alta claridad óptica sin distorsión',
-                  'Acabado uniforme y profesional',
-                  'Múltiples tonos de oscuridad disponibles',
-                  'Instalación rápida en 2 a 4 horas',
-                  'Garantía de 3 años por escrito',
-                ].map(feature => (
-                  <li class="flex items-start gap-3 text-sm text-gray-300">
-                    <svg class="w-5 h-5 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Seguridad -->
-        <div id="seguridad" class="bg-brand-card border border-brand-border rounded-2xl p-8 lg:p-10 scroll-mt-24">
-          <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
-            <div>
-              <div class="flex items-center gap-3 mb-4">
-                <span class="text-3xl">🛡️</span>
-                <span class="bg-brand-card border border-brand-border text-gray-300 text-xs font-semibold px-3 py-1 rounded-full">Seguridad</span>
-              </div>
-              <h3 class="font-display font-black text-2xl sm:text-3xl text-white mb-4">
-                Película de Seguridad
-              </h3>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                Diseñada para mantener el vidrio unido ante impactos accidentales o intentos de robo.
-                Reduce el riesgo de lesiones por fragmentos de vidrio y dificulta la entrada de personas
-                no autorizadas al vehículo.
-              </p>
-              <div class="grid grid-cols-2 gap-4 mb-6">
-                {[
-                  { label: 'Anti fragmentos', value: '✓' },
-                  { label: 'Anti intrusión', value: 'Alta' },
-                  { label: 'Bloqueo UV', value: '99%' },
-                  { label: 'Combinable', value: 'Sí' },
-                ].map(({ label, value }) => (
-                  <div class="bg-brand-black rounded-xl p-4">
-                    <div class="text-brand-red font-bold text-lg">{value}</div>
-                    <div class="text-gray-400 text-xs">{label}</div>
-                  </div>
-                ))}
-              </div>
-              <a
-                href="https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20la%20pel%C3%ADcula%20de%20seguridad"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm px-6 py-3 rounded-xl transition-all hover:scale-105"
-              >
-                Cotizar Película de Seguridad
-              </a>
-            </div>
-            <div class="mt-8 lg:mt-0">
-              <ul class="space-y-3">
-                {[
-                  'Mantiene el vidrio unido ante impactos',
-                  'Reduce el riesgo de robo y vandalismo',
-                  'Protege a los ocupantes de fragmentos',
-                  'Disponible en versión transparente o con color',
-                  'Compatible con otros tipos de polarizado',
-                  'Aplicable en vehículos, casas y locales',
-                  'Instalación profesional con garantía',
-                ].map(feature => (
-                  <li class="flex items-start gap-3 text-sm text-gray-300">
-                    <svg class="w-5 h-5 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <ServiceVariant
+        id="seguridad"
+        name="Película de Seguridad"
+        description="Diseñada para mantener el vidrio unido ante impactos accidentales o intentos de robo. Reduce el riesgo de lesiones por fragmentos de vidrio y dificulta la entrada de personas no autorizadas al vehículo."
+        specs={[
+          { label: 'Anti fragmentos', value: 'Sí' },
+          { label: 'Anti intrusión', value: 'Alta' },
+          { label: 'Bloqueo UV', value: '99%' },
+          { label: 'Combinable', value: 'Sí' },
+        ]}
+        features={[
+          'Mantiene el vidrio unido ante impactos',
+          'Reduce el riesgo de robo y vandalismo',
+          'Protege a los ocupantes de fragmentos',
+          'Disponible en versión transparente o con color',
+          'Compatible con otros tipos de polarizado',
+          'Aplicable en vehículos, casas y locales',
+          'Instalación profesional con garantía',
+        ]}
+        ctaLabel="Cotizar película de seguridad"
+        message="Hola, quiero cotizar la película de seguridad"
+      />
     </div>
   </section>
 
-  <!-- Galería solo de polarizados -->
-  {polarizadoGallery.length > 0 && (
-    <Gallery
-      title="Trabajos de Polarizado"
-      subtitle="Resultados reales en vehículos de nuestros clientes"
-      items={polarizadoGallery}
-    />
-  )}
+  <!-- Galería solo de polarizados (fotos reales del taller) -->
+  {
+    polarizadoGallery.length > 0 && (
+      <Gallery
+        title="Trabajos de Polarizado"
+        subtitle="Resultados reales en vehículos de nuestros clientes"
+        items={polarizadoGallery}
+      />
+    )
+  }
 
   <!-- Testimonios de polarizado -->
-  {polarizadoTestimonials.length > 0 && (
-    <Testimonials testimonials={polarizadoTestimonials} />
-  )}
+  {polarizadoTestimonials.length > 0 && <Testimonials testimonials={polarizadoTestimonials} />}
 
   <!-- FAQ polarizados -->
-  <FAQ
-    title="Preguntas sobre Polarizado"
-    items={polarizadosFaqs}
+  <FAQ title="Preguntas sobre Polarizado" items={polarizadosFaqs} />
+
+  <!-- Cierre: cotizar a un clic -->
+  <ServiceClose
+    title="Cotiza tu"
+    accent="polarizado"
+    desc="Escríbenos con el modelo y año de tu vehículo y te asesoramos para elegir la película indicada."
+    ctaLabel="Cotizar polarizado"
+    message="Hola, quiero cotizar un polarizado"
+    ghost={{ label: 'Leer el blog', href: '/blog/' }}
   />
 
   <!-- Mapa -->

@@ -1,6 +1,11 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import Hero from '@/components/Hero.astro';
+import ServiceHero from '@/components/servicio/ServiceHero.astro';
+import ServiceSectionHead from '@/components/servicio/ServiceSectionHead.astro';
+import ServiceVariant from '@/components/servicio/ServiceVariant.astro';
+import ServicePoints from '@/components/servicio/ServicePoints.astro';
+import ServiceClose from '@/components/servicio/ServiceClose.astro';
+import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
 import FAQ from '@/components/FAQ.astro';
 import Gallery from '@/components/Gallery.astro';
 import Testimonials from '@/components/Testimonials.astro';
@@ -48,8 +53,7 @@ const serviceSchema = {
 const audioPackages = [
   {
     id: 'basico',
-    icon: '🎵',
-    name: 'Básico',
+    name: 'Paquete Básico',
     description: 'Perfecto para quien quiere buena música sin complicaciones.',
     includes: [
       'Autoradio con Bluetooth y USB',
@@ -60,8 +64,7 @@ const audioPackages = [
   },
   {
     id: 'intermedio',
-    icon: '🔊',
-    name: 'Intermedio',
+    name: 'Paquete Intermedio',
     badge: 'Popular',
     description: 'El favorito de nuestros clientes. Sonido completo y potente.',
     includes: [
@@ -74,8 +77,7 @@ const audioPackages = [
   },
   {
     id: 'premium',
-    icon: '🏆',
-    name: 'Premium',
+    name: 'Paquete Premium',
     description: 'Para los verdaderos amantes del buen sonido.',
     includes: [
       'Autoradio táctil de alta gama',
@@ -88,6 +90,27 @@ const audioPackages = [
     ],
   },
 ];
+
+const electricoItems = [
+  {
+    title: 'Vidrios eléctricos',
+    text: 'Kit completo de vidrios eléctricos para vehículos que vienen de fábrica con manivela.',
+  },
+  {
+    title: 'Sensores de parqueo',
+    text: 'Sensores delanteros y traseros con alerta sonora para estacionar con seguridad.',
+  },
+  {
+    title: 'Cámara de reversa',
+    text: 'Instalación de cámara trasera integrada a tu autoradio o pantalla del vehículo.',
+  },
+  {
+    title: 'Alarmas y seguros',
+    text: 'Seguros centrales y alarmas para mayor seguridad e integración con tu llave.',
+  },
+];
+
+const marcas = ['Pioneer', 'Sony', 'JVC', 'Kenwood', 'Focal', 'JL Audio', 'Rockford Fosgate', 'Alpine'];
 ---
 
 <Layout
@@ -96,183 +119,127 @@ const audioPackages = [
   canonical="/sonido"
   schema={[serviceSchema, breadcrumbSchema] as any}
 >
-  <!-- Hero -->
-  <Hero
-    badge="Audio automotriz"
+  <ServiceHero
+    servicio="sonido"
+    crumb="Sonido"
     title="Sonido para"
-    subtitle="Carros en Medellín"
-    description="Transformamos la experiencia de conducción con sistemas de audio de alta calidad. Desde un autoradio básico hasta un sistema premium, lo instalamos de forma profesional y limpia."
+    accent="carros"
+    titleEnd="en Medellín"
+    benefit="Transformamos la experiencia de conducción con sistemas de audio de alta calidad. Desde un autoradio básico hasta un sistema premium, lo instalamos de forma profesional y limpia."
     ctaLabel="Cotizar sistema de sonido"
-    ctaHref="https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20un%20sistema%20de%20sonido"
-    stats={[
-      { value: '10+', label: 'Años instalando audio' },
-      { value: '100%', label: 'Cableado limpio' },
-      { value: '1 año', label: 'Garantía instalación' },
+    message="Hola, quiero cotizar un sistema de sonido"
+    ghost={{ label: 'Ver paquetes', href: '#paquetes' }}
+    links={[
+      { label: 'Básico', href: '#basico' },
+      { label: 'Intermedio', href: '#intermedio' },
+      { label: 'Premium', href: '#premium' },
+      { label: 'Eléctrico', href: '#electrico' },
     ]}
   />
 
   <!-- Paquetes de sonido -->
-  <section class="py-20 lg:py-28 bg-brand-dark">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Paquetes</span>
-        <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white mt-2 mb-4">
-          Sistemas de Audio
-        </h2>
-        <p class="text-gray-400 text-base max-w-xl mx-auto">
-          Tenemos opciones para todos los presupuestos. Todos con instalación profesional y garantía incluida.
+  <section id="paquetes" class="chapter py-20 lg:py-28 scroll-mt-20" aria-labelledby="paquetes-heading">
+    <div class="section-container">
+      <ServiceSectionHead
+        id="paquetes-heading"
+        title="Sistemas de"
+        accent="audio"
+        desc="Tenemos opciones para todos los presupuestos. Todos con instalación profesional y garantía incluida."
+      />
+
+      <!-- FALTA FOTO REAL: instalación de sonido en el taller (autoradio, parlantes o subwoofer instalados) para acompañar los paquetes -->
+
+      {
+        audioPackages.map((p, i) => (
+          <ServiceVariant
+            id={p.id}
+            name={p.name}
+            tag={p.badge}
+            description={p.description}
+            features={p.includes}
+            ctaLabel={`Cotizar ${p.name.toLowerCase()}`}
+            message={`Hola, quiero cotizar el ${p.name.toLowerCase()} de sonido`}
+            first={i === 0}
+          />
+        ))
+      }
+
+      <div class="mt-4 border-t border-white/10 pt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <p class="text-sm text-brand-muted max-w-xl">
+          Los precios varían según el vehículo y los equipos elegidos.
         </p>
+        <CtaWhatsApp
+          variant="ghost"
+          label="Solicitar cotización personalizada"
+          message="Hola, quiero una cotización personalizada de sonido"
+        />
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {audioPackages.map(({ id, icon, name, badge, description, includes }) => (
-          <div
-            id={id}
-            class:list={[
-              'relative bg-brand-card border rounded-2xl p-7 flex flex-col scroll-mt-24',
-              badge ? 'border-brand-red/50 shadow-lg shadow-brand-red/10' : 'border-brand-border',
-            ]}
-          >
-            {badge && (
-              <div class="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span class="bg-brand-red text-white text-xs font-black px-4 py-1 rounded-full">
-                  {badge}
-                </span>
-              </div>
-            )}
-            <div class="text-3xl mb-4" role="img" aria-hidden="true">{icon}</div>
-            <h3 class="font-display font-black text-xl text-white mb-2">Paquete {name}</h3>
-            <p class="text-gray-400 text-sm mb-5">{description}</p>
-            <ul class="space-y-2.5 flex-1 mb-6">
-              {includes.map(item => (
-                <li class="flex items-start gap-2 text-sm text-gray-300">
-                  <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={`https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20el%20paquete%20de%20sonido%20${encodeURIComponent(name)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class:list={[
-                'flex items-center justify-center gap-2 font-bold text-sm px-5 py-3 rounded-xl transition-all hover:scale-105',
-                badge
-                  ? 'bg-brand-red hover:bg-brand-red-hover text-white'
-                  : 'border border-brand-border hover:border-brand-red/50 text-white hover:text-brand-red',
-              ]}
-            >
-              Cotizar paquete {name}
-            </a>
-          </div>
-        ))}
-      </div>
-
-      <p class="text-center text-gray-500 text-sm mt-8">
-        * Los precios varían según el vehículo y los equipos elegidos.{' '}
-        <a
-          href="https://wa.me/573054001112?text=Hola,%20quiero%20una%20cotizaci%C3%B3n%20personalizada"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-brand-red hover:underline"
-        >
-          Solicita una cotización personalizada →
-        </a>
-      </p>
     </div>
   </section>
 
   <!-- Eléctrico Automotriz -->
-  <section id="electrico" class="py-20 lg:py-28 bg-brand-black scroll-mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Adicional</span>
-        <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-2 mb-4">
-          Eléctrico Automotriz
-        </h2>
-        <p class="text-gray-400 text-base max-w-xl mx-auto">
-          Complementa tu vehículo con accesorios eléctricos instalados de forma profesional.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {[
-          {
-            icon: '🪟',
-            title: 'Vidrios Eléctricos',
-            description: 'Kit completo de vidrios eléctricos para vehículos que vienen de fábrica con manivela.',
-          },
-          {
-            icon: '🅿️',
-            title: 'Sensores de Parqueo',
-            description: 'Sensores delanteros y traseros con alerta sonora para estacionar con seguridad.',
-          },
-          {
-            icon: '📷',
-            title: 'Cámara de Reversa',
-            description: 'Instalación de cámara trasera integrada a tu autoradio o pantalla del vehículo.',
-          },
-          {
-            icon: '🔒',
-            title: 'Alarmas y Seguros',
-            description: 'Seguros centrales y alarmas para mayor seguridad e integración con tu llave.',
-          },
-        ].map(({ icon, title, description }) => (
-          <div class="bg-brand-card border border-brand-border rounded-xl p-6 hover:border-brand-red/30 transition-colors text-center">
-            <div class="text-3xl mb-4" role="img" aria-hidden="true">{icon}</div>
-            <h3 class="font-semibold text-white text-sm mb-2">{title}</h3>
-            <p class="text-gray-400 text-xs leading-relaxed">{description}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="text-center mt-10">
-        <a
-          href="https://wa.me/573054001112?text=Hola,%20quiero%20cotizar%20un%20servicio%20el%C3%A9ctrico"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm px-8 py-3.5 rounded-xl transition-all hover:scale-105 shadow-lg shadow-brand-red/20"
-        >
-          Cotizar servicio eléctrico
-        </a>
-      </div>
+  <ServicePoints
+    id="electrico"
+    alt
+    title="Eléctrico"
+    accent="automotriz"
+    desc="Complementa tu vehículo con accesorios eléctricos instalados de forma profesional."
+    items={electricoItems}
+  />
+  <div class="chapter chapter--alt pb-20 lg:pb-28 -mt-8">
+    <div class="section-container flex flex-wrap items-center gap-3">
+      <CtaWhatsApp
+        label="Cotizar servicio eléctrico"
+        message="Hola, quiero cotizar un servicio eléctrico"
+      />
+      <a class="cta cta--ghost" href="/electrico">Ver servicio eléctrico completo</a>
     </div>
-  </section>
+  </div>
 
-  <!-- Marcas que manejamos -->
-  <section class="py-14 bg-brand-dark border-y border-brand-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-center text-gray-500 text-xs uppercase tracking-widest mb-8">Marcas que instalamos</p>
-      <div class="flex flex-wrap items-center justify-center gap-6 lg:gap-10">
-        {['Pioneer', 'Sony', 'JVC', 'Kenwood', 'Focal', 'JL Audio', 'Rockford Fosgate', 'Alpine'].map(brand => (
-          <span class="text-gray-400 font-semibold text-sm hover:text-white transition-colors">
-            {brand}
-          </span>
-        ))}
-      </div>
+  <!-- Marcas que instalamos -->
+  <section class="chapter chapter--alt py-14 border-y border-white/10" aria-labelledby="marcas-heading">
+    <div class="section-container">
+      <p id="marcas-heading" class="text-center text-brand-muted text-xs uppercase tracking-[0.22em] mb-8">
+        Marcas que instalamos
+      </p>
+      <ul class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 m-0 p-0 list-none">
+        {
+          marcas.map((brand) => (
+            <li class="font-display font-light uppercase tracking-[0.16em] text-sm text-brand-muted">
+              {brand}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
   <!-- Galería de sonido -->
-  {sonidoGallery.length > 0 && (
-    <Gallery
-      title="Trabajos de Audio"
-      subtitle="Instalaciones de sistemas de sonido realizadas en nuestro taller"
-      items={sonidoGallery}
-    />
-  )}
+  <!-- FALTA FOTO REAL: trabajos de sonido del taller; la galería filtra Sonido/Eléctrico y se muestra solo si hay items -->
+  {
+    sonidoGallery.length > 0 && (
+      <Gallery
+        title="Trabajos de Audio"
+        subtitle="Instalaciones de sistemas de sonido realizadas en nuestro taller"
+        items={sonidoGallery}
+      />
+    )
+  }
 
   <!-- Testimonios -->
-  {sonidoTestimonials.length > 0 && (
-    <Testimonials testimonials={sonidoTestimonials} />
-  )}
+  {sonidoTestimonials.length > 0 && <Testimonials testimonials={sonidoTestimonials} />}
 
   <!-- FAQ sonido -->
-  <FAQ
-    title="Preguntas sobre Sonido"
-    items={sonidoFaqs}
+  <FAQ title="Preguntas sobre Sonido" items={sonidoFaqs} />
+
+  <!-- Cierre -->
+  <ServiceClose
+    title="Cotiza tu"
+    accent="sistema de sonido"
+    desc="Escríbenos con el modelo y año de tu vehículo y te asesoramos para elegir el equipo indicado."
+    ctaLabel="Cotizar sistema de sonido"
+    message="Hola, quiero cotizar un sistema de sonido"
+    ghost={{ label: 'Ver eléctrico automotriz', href: '/electrico' }}
   />
 
   <!-- Mapa -->
