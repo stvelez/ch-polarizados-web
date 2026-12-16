@@ -1,0 +1,110 @@
+---
+import BlogPost from '@/layouts/BlogPost.astro';
+
+const slug = 'vidrio-electrico-no-sube-causas-solucion';
+const url = `https://chpolarizados.com/blog/${slug}/`;
+const h1 = '¿Por qué no sube el vidrio eléctrico del carro? Causas y qué hacer';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description:
+    'Las causas más comunes de un vidrio eléctrico que no sube, baja lento o se cayó: fusible, botón, módulo, motor o cremallera. Cómo identificarlas y qué hacer mientras lo llevas al taller.',
+  datePublished: '2026-12-16',
+  dateModified: '2026-12-16',
+  author: { '@type': 'Organization', name: 'CH Polarizados' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'CH Polarizados',
+    logo: { '@type': 'ImageObject', url: 'https://chpolarizados.com/favicon.svg' },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://chpolarizados.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://chpolarizados.com/blog/' },
+    { '@type': 'ListItem', position: 3, name: '¿Por qué no sube el vidrio eléctrico?', item: url },
+  ],
+};
+---
+
+<BlogPost
+  title="¿Por qué no sube el vidrio eléctrico del carro? Causas y solución | CH Polarizados"
+  description="Vidrio eléctrico que no sube, baja pero no sube o se cayó: las 6 causas más comunes (fusible, botón, módulo, motor, cremallera) y qué hacer. Taller en Medellín."
+  canonical={`/blog/${slug}/`}
+  schema={[articleSchema, breadcrumbSchema] as any}
+  h1={h1}
+  crumb="Vidrio eléctrico no sube"
+  category="Eléctrico"
+  readTime="5 min"
+  date="2026-12-16"
+  lead="Oprimes el botón y el vidrio no se mueve, sube a medias o se fue para adentro de la puerta. Es una de las fallas que más llegan a nuestro taller en Medellín. Aquí te explicamos qué la causa, cómo darte una idea de qué pieza falló y qué hacer mientras lo reparas."
+  ctaTitle="¿Tu vidrio eléctrico no funciona?"
+  ctaDesc="Mándanos marca, modelo, año, qué puerta es y un video corto de lo que hace. Te orientamos al instante."
+  ctaMessage="Hola, el vidrio eléctrico de mi carro no sube y quiero cotizar la reparación"
+  ctaLabel="Cotizar reparación por WhatsApp"
+  related={[
+    { href: '/vidrios-electricos/', label: 'Reparación de vidrios eléctricos en Medellín' },
+    { href: '/electrico/', label: 'Eléctrico automotriz: diagnóstico, luces LED y accesorios' },
+    { href: '/alarmas/', label: 'Alarmas y bloqueo central de puertas' },
+  ]}
+>
+  <h2>Cómo funciona un vidrio eléctrico</h2>
+  <p>Para entender la falla sirve saber el camino que hace la corriente. Al oprimir el <strong>botón</strong> (switch), la corriente pasa por el <strong>fusible</strong> y el <strong>módulo</strong> o relé hasta el <strong>motor</strong>. El motor mueve el <strong>elevador</strong> (cremallera, guaya o tijera) y este sube o baja el <strong>vidrio</strong> por sus guías. Si cualquiera de esas seis piezas falla, el vidrio se queda quieto.</p>
+
+  <h2>Las 6 causas más comunes</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Lo que hace el vidrio</th>
+          <th scope="col">Causa más probable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">No hace nada, ni suena</th><td>Fusible quemado, botón, cableado o módulo</td></tr>
+        <tr><th scope="row">Suena el motor pero no se mueve</th><td>Cremallera o guaya rota</td></tr>
+        <tr><th scope="row">Baja, pero no sube</th><td>Botón (switch) con contactos gastados</td></tr>
+        <tr><th scope="row">Sube lento o se queda a mitad</th><td>Motor desgastado o guías y empaques que frenan</td></tr>
+        <tr><th scope="row">Se cayó dentro de la puerta</th><td>Guaya reventada o clips del vidrio partidos</td></tr>
+        <tr><th scope="row">Solo sube desde el conductor</th><td>Botón de esa puerta o cables partidos en la bisagra</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>1. Fusible quemado</h3>
+  <p>Si ningún vidrio funciona, o una puerta no responde ni con su botón ni con el del conductor, revisa el fusible de los vidrios en la caja de fusibles (el manual del carro dice cuál es). Ojo: un fusible que se quema no es la causa, es la consecuencia. Si se vuelve a quemar, hay un corto o un motor forzado que hay que revisar.</p>
+
+  <h3>2. Botón o switch gastado</h3>
+  <p>Es la causa número uno cuando el vidrio <strong>baja pero no sube</strong>, o cuando hay que oprimir varias veces. Los contactos se ensucian o se gastan con el uso, sobre todo en la puerta del conductor, que es la que más se usa. Prueba subir ese vidrio desde el panel del conductor: si así funciona, el problema está en el botón de esa puerta.</p>
+
+  <h3>3. Módulo o relé</h3>
+  <p>Cuando fallan varias puertas al mismo tiempo, o dejó de funcionar la subida y bajada automática de un toque, suele ser el módulo elevavidrios o un relé. Requiere diagnóstico con multímetro.</p>
+
+  <h3>4. Motor elevavidrios</h3>
+  <p>Un motor que ya está cansado sube el vidrio cada vez más lento, se detiene a mitad de camino o no gira aunque le llegue corriente. La humedad que entra a la puerta corroe sus escobillas con los años.</p>
+
+  <h3>5. Cremallera, guaya o tijera</h3>
+  <p>Es la falla mecánica más común. Su señal típica: <strong>se oye el motor pero el vidrio no se mueve</strong>, o se escucha un traqueo dentro de la puerta. La guaya se revienta o se deshilacha y la cremallera pierde dientes. Por lo general se cambia el mecanismo completo por uno compatible con el modelo.</p>
+
+  <h3>6. Vidrio salido del carril o guías secas</h3>
+  <p>Si el vidrio está torcido, roza o no cierra completo, puede estar fuera de su carril o con los clips de soporte partidos. Forzarlo así termina dañando el motor o la cremallera.</p>
+
+  <h2>Qué hacer mientras lo llevas al taller</h2>
+  <ul>
+    <li><strong>No sigas oprimiendo el botón</strong> si el motor suena y el vidrio no se mueve: puedes quemar el motor o el fusible.</li>
+    <li>Si el vidrio <strong>se cayó</strong>, súbelo con las manos con cuidado y sujétalo con cinta ancha por fuera para que no entre agua.</li>
+    <li>Si el vidrio <strong>quedó abajo</strong> y no puedes subirlo, no dejes el carro parqueado en la calle con cosas a la vista.</li>
+    <li>Graba un video corto de lo que hace el vidrio y del sonido: ayuda al técnico a orientar la falla antes de que llegues.</li>
+  </ul>
+
+  <h2>¿Se puede reparar o hay que cambiar todo?</h2>
+  <p>Depende de la pieza. Un fusible o un botón son arreglos sencillos; un motor o una cremallera implican desarmar la puerta y cambiar el repuesto. Lo importante es no cambiar piezas a ciegas: en <a href="/vidrios-electricos/">nuestro servicio de reparación de vidrios eléctricos</a> primero encontramos qué falló, te cotizamos y solo trabajamos con tu aprobación.</p>
+  <p>Estamos en el Barrio Caribe (Castilla), Medellín, cerca de Robledo, Florencia, Tricentenario y Bello. Trabajamos con todas las marcas: Chevrolet, Renault, Mazda, Kia, Hyundai, Toyota, Nissan y más.</p>
+  <p class="fine">Esta guía es orientativa. El diagnóstico definitivo se hace revisando el carro en el taller.</p>
+</BlogPost>

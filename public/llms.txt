@@ -13,7 +13,8 @@ CH Polarizados es una empresa de servicios automotrices ubicada en el Barrio Car
 - **Instalación de sonido**: Autoradios táctiles, parlantes, subwoofers, amplificadores. Instalación profesional.
 - **Alarmas y bloqueo de puertas**: Sistemas de alarma, bloqueo centralizado de puertas, seguros eléctricos. Compatible con cualquier vehículo.
 - **Cámaras y sensores**: Cámaras de reversa, espejos con cámara DVR, sensores de parqueo, pantallas táctiles.
-- **Eléctrico automotriz**: Vidrios eléctricos, diagnóstico eléctrico, luces LED, accesorios de confort.
+- **Reparación e instalación de vidrios eléctricos**: Vidrios que no suben, bajan lento o se cayeron. Cambio de cremallera, motor elevavidrios, botón (switch), módulo y fusibles. Instalación de kits de vidrios eléctricos para 2 o 4 puertas en carros con manivela. Todas las marcas. Solo en taller.
+- **Eléctrico automotriz**: Diagnóstico eléctrico, luces LED y exploradoras, accesorios de confort.
 
 ## Ubicación y contacto
 
@@ -28,4 +29,10 @@ CH Polarizados es una empresa de servicios automotrices ubicada en el Barrio Car
 
 - [Inicio](https://chpolarizados.com/)
 - [Polarizados](https://chpolarizados.com/polarizados/)
-- [Sonido y Eléctrico](https://chpolarizados.com/sonido/)
+- [Vidrios eléctricos (reparación e instalación)](https://chpolarizados.com/vidrios-electricos/)
+- [Sonido](https://chpolarizados.com/sonido/)
+- [Alarmas y bloqueo de puertas](https://chpolarizados.com/alarmas/)
+- [Cámaras y sensores](https://chpolarizados.com/camaras/)
+- [Eléctrico automotriz](https://chpolarizados.com/electrico/)
+- [Blog](https://chpolarizados.com/blog/)
+- [Por qué no sube el vidrio eléctrico](https://chpolarizados.com/blog/vidrio-electrico-no-sube-causas-solucion/)

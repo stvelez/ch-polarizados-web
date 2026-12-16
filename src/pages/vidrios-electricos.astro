@@ -1,0 +1,540 @@
+---
+// Página dedicada: reparación e instalación de vidrios eléctricos (elevavidrios).
+// Es el servicio eléctrico que más llega al taller; tiene página propia para posicionar en Google
+// búsquedas como "reparación de vidrios eléctricos Medellín" o "vidrio eléctrico no sube".
+import Layout from '@/layouts/Layout.astro';
+import ServiceHero from '@/components/servicio/ServiceHero.astro';
+import ServiceSectionHead from '@/components/servicio/ServiceSectionHead.astro';
+import ServiceVariant from '@/components/servicio/ServiceVariant.astro';
+import ServicePoints from '@/components/servicio/ServicePoints.astro';
+import ServiceClose from '@/components/servicio/ServiceClose.astro';
+import FAQ from '@/components/FAQ.astro';
+import MapSection from '@/components/MapSection.astro';
+
+const site = 'https://chpolarizados.com';
+const url = `${site}/vidrios-electricos/`;
+
+// Las 6 piezas del sistema, en el orden en que viaja la corriente hasta el vidrio
+const piezas = [
+  {
+    n: '01',
+    nombre: 'Botón',
+    alias: 'Switch o interruptor',
+    hace: 'Le dice al sistema si el vidrio sube o baja.',
+    falla: 'Contactos sucios o gastados: el vidrio baja pero no sube, o solo responde a veces.',
+    icon: 'M4 7h16v10H4zM8 10.5h3v3H8zM13 10.5h3v3h-3z',
+  },
+  {
+    n: '02',
+    nombre: 'Fusible',
+    alias: 'Caja de fusibles',
+    hace: 'Protege el circuito de una sobrecarga.',
+    falla: 'Fusible quemado: ningún botón hace nada. Revisamos por qué se quemó antes de cambiarlo.',
+    icon: 'M9 3h6v4H9zM10 7v10M14 7v10M8 17h8v4H8z',
+  },
+  {
+    n: '03',
+    nombre: 'Módulo',
+    alias: 'Módulo o relé elevavidrios',
+    hace: 'Reparte la corriente y maneja funciones como el subir y bajar automático.',
+    falla: 'Varias puertas fallan al tiempo o el automático dejó de funcionar.',
+    icon: 'M5 6h14v12H5zM8 9h3M8 12h8M8 15h5M3 9h2M3 15h2M19 9h2M19 15h2',
+  },
+  {
+    n: '04',
+    nombre: 'Motor',
+    alias: 'Motor elevavidrios',
+    hace: 'Convierte la corriente en el giro que mueve el mecanismo.',
+    falla: 'Vidrio lento, que se detiene a mitad de camino o un motor que no gira aunque le llegue corriente.',
+    icon: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  },
+  {
+    n: '05',
+    nombre: 'Elevador',
+    alias: 'Cremallera, guaya o tijera',
+    hace: 'El mecanismo dentro de la puerta que sube y baja el vidrio.',
+    falla: 'Se oye el motor pero el vidrio no se mueve, suena a "traqueo" o el vidrio se cayó.',
+    icon: 'M6 20L18 4M6 4l12 16M4 20h4M16 20h4M4 4h4M16 4h4',
+  },
+  {
+    n: '06',
+    nombre: 'Vidrio',
+    alias: 'Carril, clips y empaques',
+    hace: 'Corre por sus guías y sella contra los empaques de la puerta.',
+    falla: 'Vidrio torcido, salido del carril, que no cierra completo o deja entrar agua y ruido.',
+    icon: 'M5 20V9l6-5h8v16zM5 9h14',
+  },
+];
+
+const faqItems = [
+  {
+    question: '¿Por qué el vidrio eléctrico de mi carro no sube?',
+    answer:
+      'Las causas más comunes son un fusible quemado, el botón (switch) con contactos gastados, el motor elevavidrios dañado o la cremallera/guaya rota. Una pista rápida: si al oprimir el botón no se escucha nada, suele ser eléctrico (fusible, botón, cableado o módulo); si se escucha el motor pero el vidrio no se mueve, casi siempre es la cremallera o la guaya. En el taller lo revisamos y te decimos qué pieza falló antes de cambiar nada.',
+  },
+  {
+    question: '¿Reparan o cambian la cremallera del elevavidrios?',
+    answer:
+      'Sí. Revisamos la cremallera o el mecanismo de guaya o tijera, y si está rota o desgastada la cambiamos por una compatible con tu modelo. Es una de las reparaciones que más hacemos en vidrios eléctricos.',
+  },
+  {
+    question: '¿Qué hago si el vidrio se cayó dentro de la puerta?',
+    answer:
+      'No sigas oprimiendo el botón, porque puedes dañar el motor o romper más el mecanismo. Si puedes, sube el vidrio con las manos y sujétalo con cinta ancha por fuera para protegerte de la lluvia, y tráelo al taller. Normalmente es la guaya, la cremallera o los clips que sostienen el vidrio.',
+  },
+  {
+    question: '¿Instalan vidrios eléctricos en carros que tienen manivela?',
+    answer:
+      'Sí. Instalamos kits de vidrios eléctricos para 2 o 4 puertas que reemplazan las manivelas: motores, panel de botones en la puerta del conductor, botones individuales para los pasajeros y cableado nuevo sin afectar el sistema original. Antes de instalar revisamos el vehículo para confirmar compatibilidad.',
+  },
+  {
+    question: '¿Cuánto cuesta reparar un vidrio eléctrico?',
+    answer:
+      'Depende de la pieza que falló y del modelo del carro: no cuesta lo mismo cambiar un fusible o un botón que una cremallera o un motor. Escríbenos por WhatsApp con la marca, modelo, año, qué puerta es y qué hace el vidrio, y te orientamos; el precio exacto te lo damos después de revisarlo, antes de hacer cualquier cambio.',
+  },
+  {
+    question: '¿Trabajan con todas las marcas?',
+    answer:
+      'Sí. Reparamos vidrios eléctricos de Chevrolet, Renault, Mazda, Kia, Hyundai, Toyota, Nissan, Ford, Volkswagen, Suzuki y otras marcas, en carros, camionetas, SUV y pick-ups.',
+  },
+  {
+    question: '¿Van a domicilio?',
+    answer:
+      'No. La reparación se hace en nuestro taller del Barrio Caribe, Medellín (Cra. 64c #75a-15), donde tenemos las herramientas y los repuestos para dejar la puerta bien armada. Estamos cerca de Castilla, Robledo, Florencia, Tricentenario y Bello.',
+  },
+  {
+    question: '¿La reparación tiene garantía?',
+    answer:
+      'Sí. Te entregamos el trabajo con garantía por escrito. Antes de entregar el carro probamos el vidrio varias veces: que suba y baje completo, sin ruidos ni tirones, y que cierre bien contra los empaques.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#servicio`,
+  name: 'Reparación de vidrios eléctricos en Medellín',
+  serviceType: 'Reparación e instalación de vidrios eléctricos (elevavidrios)',
+  url,
+  provider: {
+    '@type': 'AutoRepair',
+    name: 'CH Polarizados',
+    url: site,
+    telephone: '+573054001112',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Cra. 64c #75a-15, Barrio Caribe',
+      addressLocality: 'Medellín',
+      addressRegion: 'Antioquia',
+      addressCountry: 'CO',
+    },
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Medellín' },
+    { '@type': 'City', name: 'Bello' },
+    { '@type': 'AdministrativeArea', name: 'Área Metropolitana del Valle de Aburrá' },
+  ],
+  description:
+    'Reparación de vidrios eléctricos que no suben, bajan lento o se cayeron: cambio de cremallera, motor elevavidrios, botón, módulo y fusibles. Instalación de kits de vidrios eléctricos para 2 o 4 puertas. Taller en Barrio Caribe, Medellín.',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de vidrios eléctricos',
+    itemListElement: [
+      'Diagnóstico de vidrios eléctricos',
+      'Cambio de cremallera elevavidrios',
+      'Cambio de motor elevavidrios',
+      'Cambio de botón o switch de vidrio eléctrico',
+      'Reparación de módulo elevavidrios y cableado',
+      'Ajuste de vidrio salido del carril',
+      'Instalación de kit de vidrios eléctricos',
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Eléctrico Automotriz', item: `${site}/electrico/` },
+    { '@type': 'ListItem', position: 3, name: 'Vidrios Eléctricos', item: url },
+  ],
+};
+---
+
+<Layout
+  title="Reparación de Vidrios Eléctricos en Medellín | CH Polarizados"
+  description="¿Tu vidrio no sube? Reparamos e instalamos vidrios eléctricos en Medellín: cremallera, motor elevavidrios, botón, módulo y fusibles. Garantía por escrito. Cotiza por WhatsApp."
+  canonical="/vidrios-electricos/"
+  schema={[serviceSchema, breadcrumbSchema] as any}
+>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="/images/hero/electrico-800.avif 800w, /images/hero/electrico-1600.avif 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+
+  <!-- FALTA FOTO REAL: puerta abierta con el mecanismo elevavidrios a la vista -->
+  <ServiceHero
+    servicio="electrico"
+    crumb="Vidrios eléctricos"
+    title="Reparación de vidrios"
+    accent="eléctricos"
+    titleEnd="en Medellín"
+    benefit="¿El vidrio no sube, baja lento o se cayó? Encontramos la falla y reparamos cremallera, motor, botón o módulo. También instalamos vidrios eléctricos en carros con manivela."
+    ctaLabel="Cotizar reparación"
+    message="Hola, el vidrio eléctrico de mi carro no funciona y quiero cotizar la reparación"
+    ghost={{ label: '¿Qué tiene mi vidrio?', href: '#sintomas' }}
+    links={[
+      { label: 'Síntomas', href: '#sintomas' },
+      { label: 'Piezas', href: '#piezas' },
+      { label: 'Reparación', href: '#reparacion' },
+      { label: 'Instalación', href: '#instalacion' },
+    ]}
+  />
+
+  <!-- Síntomas: cada uno es una búsqueda real ("vidrio eléctrico no sube", etc.) -->
+  <ServicePoints
+    id="sintomas"
+    title="¿Qué le pasa a tu"
+    accent="vidrio?"
+    desc="Lo que hace el vidrio dice mucho de qué pieza falló. Estas son las fallas que más vemos en el taller y su causa más probable."
+    items={[
+      {
+        title: 'No hace nada al oprimir el botón',
+        text: 'Ni ruido ni movimiento. Suele ser el fusible, el botón, el cableado de la puerta o el módulo: una falla eléctrica.',
+      },
+      {
+        title: 'Suena el motor, pero el vidrio no se mueve',
+        text: 'El motor gira en vacío. Casi siempre es la cremallera o la guaya rota, o el vidrio se soltó de su soporte.',
+      },
+      {
+        title: 'Baja, pero no sube',
+        text: 'Síntoma clásico del botón (switch) con contactos gastados. A veces el módulo; se confirma probando desde la puerta del conductor.',
+      },
+      {
+        title: 'Sube muy lento o se queda a mitad',
+        text: 'Motor desgastado, guías secas o empaques que frenan el vidrio. Si se sigue forzando, termina dañando la cremallera.',
+      },
+      {
+        title: 'Se cayó dentro de la puerta',
+        text: 'Se reventó la guaya o se partieron los clips que sostienen el vidrio. No sigas oprimiendo el botón: puedes dañar el motor.',
+      },
+      {
+        title: 'Solo funciona desde el conductor',
+        text: 'El problema está en el botón de esa puerta o en los cables que pasan por la bisagra, que se parten con el abrir y cerrar.',
+      },
+    ]}
+  />
+
+  <!-- Piezas: cómo funciona el sistema (de botón a vidrio) y qué reparamos en cada una -->
+  <section id="piezas" class="chapter chapter--alt py-20 lg:py-28 scroll-mt-20" aria-labelledby="piezas-heading">
+    <div class="section-container">
+      <ServiceSectionHead
+        id="piezas-heading"
+        title="Cómo funciona un vidrio"
+        accent="eléctrico"
+        desc="Al oprimir el botón, la corriente pasa por el fusible y el módulo hasta el motor, que mueve el elevador y este sube el vidrio. Si una pieza falla, el vidrio se queda quieto. Revisamos y reparamos las seis."
+      />
+
+      <ol class="pz" data-stagger>
+        {
+          piezas.map((p) => (
+            <li class="pz-item">
+              <div class="pz-top">
+                <span class="pz-n font-display" aria-hidden="true">{p.n}</span>
+                <span class="pz-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={p.icon} />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="pz-name">
+                {p.nombre}
+                <span class="pz-alias">{p.alias}</span>
+              </h3>
+              <p class="pz-text">{p.hace}</p>
+              <p class="pz-falla">
+                <span>Cuando falla:</span> {p.falla}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Servicios: reparación (lo principal) e instalación de kits -->
+  <section id="servicio" class="chapter py-20 lg:py-28 scroll-mt-20" aria-labelledby="servicio-heading">
+    <div class="section-container">
+      <ServiceSectionHead
+        id="servicio-heading"
+        title="Reparación e instalación de"
+        accent="vidrios eléctricos"
+        desc="Arreglamos el vidrio que dejó de funcionar y convertimos a eléctricos los vidrios de manivela."
+      />
+
+      <ServiceVariant
+        first
+        id="reparacion"
+        name="Reparación de vidrios eléctricos"
+        tag="Lo que más hacemos"
+        description="Revisamos la puerta, encontramos qué pieza falló y te decimos qué hay que hacer antes de cambiar nada. Reparamos o reemplazamos solo lo necesario, con repuestos compatibles con tu modelo, y dejamos la puerta armada como venía de fábrica."
+        specs={[
+          { label: 'Diagnóstico', value: 'En taller' },
+          { label: 'Marcas', value: 'Todas' },
+          { label: 'Garantía', value: 'Escrita' },
+        ]}
+        featuresTitle="Qué reparamos"
+        features={[
+          'Cambio de cremallera, guaya o mecanismo de tijera',
+          'Cambio o reparación del motor elevavidrios',
+          'Cambio de botón (switch) y panel de botones',
+          'Revisión de fusibles, módulo y relés',
+          'Reparación de cables partidos en la bisagra de la puerta',
+          'Vidrio caído, torcido o salido del carril',
+          'Ajuste de guías y empaques para que cierre bien',
+        ]}
+        ctaLabel="Cotizar reparación"
+        message="Hola, quiero cotizar la reparación de un vidrio eléctrico"
+      />
+
+      <ServiceVariant
+        id="instalacion"
+        name="Instalación de vidrios eléctricos"
+        description="Convierte las manivelas de tu carro en vidrios eléctricos con botones. Kit completo con motores para cada puerta, panel de botones y cableado profesional sin afectar el sistema original."
+        specs={[
+          { label: 'Puertas', value: '2 o 4' },
+          { label: 'Panel de botones', value: 'Incluido' },
+          { label: 'Instalación', value: '3-5 hrs' },
+          { label: 'Garantía', value: '1 año' },
+        ]}
+        features={[
+          'Motores para 2 o 4 puertas',
+          'Panel de botones en la puerta del conductor',
+          'Botones individuales en cada puerta de pasajero',
+          'Cableado profesional sin afectar el sistema original',
+          'Revisión de compatibilidad antes de instalar',
+          'Instalación el mismo día con cita previa',
+          'Garantía de 1 año en instalación y motores',
+        ]}
+        ctaLabel="Cotizar instalación"
+        message="Hola, quiero cotizar la instalación de vidrios eléctricos"
+      />
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <ServicePoints
+    alt
+    id="proceso"
+    title="Así lo"
+    accent="reparamos"
+    desc="Sin cambiar piezas a ciegas: primero sabemos qué falló, después te cotizamos."
+    items={[
+      {
+        title: '1. Escríbenos por WhatsApp',
+        text: 'Cuéntanos marca, modelo, año, qué puerta es y qué hace el vidrio. Si puedes, manda un video corto: ayuda mucho a orientar la falla.',
+      },
+      {
+        title: '2. Diagnóstico en el taller',
+        text: 'Revisamos botón, fusible, módulo, motor y elevador para encontrar la pieza que realmente falló.',
+      },
+      {
+        title: '3. Cotización antes de cambiar nada',
+        text: 'Te explicamos qué hay que reparar o cambiar y cuánto cuesta. Solo trabajamos con tu aprobación.',
+      },
+      {
+        title: '4. Reparación y prueba',
+        text: 'Cambiamos lo necesario, armamos la puerta y probamos el vidrio varias veces: que suba y baje completo, sin ruidos ni tirones.',
+      },
+    ]}
+  />
+
+  <!-- Marcas y cobertura (señales locales y de modelo para Google) -->
+  <section id="cobertura" class="chapter py-20 lg:py-28 scroll-mt-20" aria-labelledby="cobertura-heading">
+    <div class="section-container">
+      <div class="lg:grid lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <ServiceSectionHead
+            id="cobertura-heading"
+            title="Todas las marcas,"
+            accent="un solo taller"
+            desc="Reparamos vidrios eléctricos de carros, camionetas, SUV y pick-ups."
+            compact
+          />
+        </div>
+        <div class="lg:col-span-7 cob" data-reveal>
+          <h3 class="cob-h">Marcas que más atendemos</h3>
+          <p class="cob-p">
+            Chevrolet (Spark, Aveo, Sail, Onix), Renault (Logan, Sandero, Duster), Mazda (2, 3, CX-5),
+            Kia (Picanto, Rio, Sportage), Hyundai, Toyota, Nissan, Ford, Volkswagen y Suzuki, entre
+            otras.
+          </p>
+          <h3 class="cob-h">Dónde estamos</h3>
+          <p class="cob-p">
+            Taller en la Cra. 64c #75a-15, Barrio Caribe (Castilla), Medellín. A pocos minutos de
+            Robledo, Florencia, Tricentenario, Doce de Octubre, Boyacá Las Brisas y Bello. Atendemos
+            de lunes a sábado de 9:00 a.m. a 6:00 p.m.
+          </p>
+          <h3 class="cob-h">¿También necesitas…?</h3>
+          <p class="cob-p">
+            Si vas a abrir la puerta, aprovecha: también instalamos
+            <a href="/alarmas/">alarmas y bloqueo central de puertas</a>, hacemos
+            <a href="/electrico/">diagnóstico eléctrico</a> y
+            <a href="/polarizados/">polarizado</a> en la misma visita.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (incluye schema FAQPage) -->
+  <FAQ title="Preguntas sobre vidrios eléctricos" items={faqItems} />
+
+  <!-- Cierre -->
+  <ServiceClose
+    title="Que tu vidrio vuelva a"
+    accent="subir"
+    titleEnd="hoy"
+    desc="Escríbenos qué hace el vidrio y el modelo de tu carro. Te orientamos al instante y coordinamos tu cita en el taller del Barrio Caribe, Medellín."
+    ctaLabel="Cotizar por WhatsApp"
+    message="Hola, el vidrio eléctrico de mi carro no funciona y quiero cotizar la reparación"
+    ghost={{ label: 'Por qué no sube el vidrio', href: '/blog/vidrio-electrico-no-sube-causas-solucion/' }}
+  />
+
+  <MapSection />
+</Layout>
+
+<style>
+  /* Piezas: 6 pasos encadenados (botón → vidrio). Filete con tramo rojo, sin tarjetas. */
+  .pz {
+    display: grid;
+    gap: 0 2.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pz;
+  }
+  @media (min-width: 640px) {
+    .pz {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .pz {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 4rem;
+    }
+  }
+  .pz-item {
+    position: relative;
+    padding: 1.5rem 0 2.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .pz-item::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.5rem;
+    height: 1px;
+    background: #c5002c;
+  }
+  .pz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .pz-n {
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: #ff5a78;
+  }
+  .pz-ico {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    color: #ff5a78;
+    background: rgba(197, 0, 44, 0.12);
+    border: 1px solid rgba(197, 0, 44, 0.3);
+  }
+  .pz-ico svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .pz-name {
+    margin: 0 0 0.5rem;
+    font: 600 1.1rem/1.3 Inter, system-ui, sans-serif;
+    color: #fff;
+  }
+  .pz-alias {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a1a1aa;
+  }
+  .pz-text,
+  .pz-falla {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #a1a1aa;
+    text-wrap: pretty;
+  }
+  .pz-falla {
+    margin-top: 0.75rem;
+    color: #d4d4d8;
+  }
+  .pz-falla span {
+    color: #ff5a78;
+    font-weight: 600;
+  }
+
+  /* Cobertura */
+  .cob {
+    margin-top: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .cob {
+      margin-top: 0;
+    }
+  }
+  .cob-h {
+    margin: 0 0 0.5rem;
+    font: 600 1.05rem/1.35 Inter, system-ui, sans-serif;
+    color: #fff;
+  }
+  .cob-p {
+    margin: 0 0 1.75rem;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #a1a1aa;
+    text-wrap: pretty;
+  }
+  .cob-p a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(197, 0, 44, 0.8);
+  }
+  .cob-p a:hover {
+    text-decoration-color: #fff;
+  }
+  .cob-p a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+</style>

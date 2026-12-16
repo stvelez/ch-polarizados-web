@@ -68,7 +68,7 @@ export const heroChapters: HeroChapter[] = [
   {
     id: 'electrico',
     titulo: 'Eléctrico',
-    subtitulo: 'Diagnóstico, vidrios eléctricos e iluminación LED para tu carro',
+    subtitulo: 'Reparación de vidrios eléctricos, diagnóstico e iluminación LED',
     href: '/electrico/',
     cotizar: 'un trabajo eléctrico',
     fondo: 'imagen',

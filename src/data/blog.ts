@@ -9,6 +9,14 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'vidrio-electrico-no-sube-causas-solucion',
+    title: '¿Por qué no sube el vidrio eléctrico del carro? Causas y qué hacer',
+    description: 'Vidrio que no sube, baja lento o se cayó: las 6 causas más comunes (fusible, botón, módulo, motor, cremallera) y qué hacer mientras lo llevas al taller.',
+    date: '2026-12-16',
+    readTime: '5 min',
+    category: 'Eléctrico',
+  },
+  {
     slug: 'cuanto-cuesta-polarizar-carro-medellin',
     title: '¿Cuánto cuesta polarizar un carro en Medellín? Qué define el precio',
     description: 'Qué define el precio del polarizado de un carro en Medellín: tipo de película, tamaño del vehículo y número de vidrios. Cotiza gratis por WhatsApp.',

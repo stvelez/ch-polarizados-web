@@ -37,12 +37,13 @@ const fotos: Record<string, ReturnType<typeof foto>> = {
   electrico: foto('electrico', '/images/hero/electrico', [800, 1600]),
 };
 
-// Variantes reales de polarizado que ya existían como enlaces en el sitio
+// Enlaces a subpáginas o anclas de cada servicio (se muestran bajo el beneficio del panel)
 const extras: Record<string, { label: string; href: string }[]> = {
   polarizado: [
     { label: 'Nanocerámica', href: '/polarizados/#nanoceramica' },
     { label: 'HD', href: '/polarizados/#hd' },
   ],
+  electrico: [{ label: 'Reparación de vidrios eléctricos', href: '/vidrios-electricos/' }],
 };
 
 const paneles = heroChapters.map((c, i) => ({

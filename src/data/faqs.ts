@@ -21,6 +21,11 @@ export const generalFaqs: FAQItem[] = [
       'Todos nuestros servicios incluyen garantía por escrito. El polarizado nanocerámica tiene garantía de 5 años contra burbujas, peeling y decoloración. El polarizado HD tiene garantía de 3 años. Los sistemas de audio tienen garantía de 1 año en instalación y la del fabricante en los equipos.',
   },
   {
+    question: '¿Reparan vidrios eléctricos que no suben?',
+    answer:
+      'Sí, es uno de los trabajos que más hacemos. Revisamos botón, fusible, módulo, motor y cremallera para encontrar la falla, te cotizamos antes de cambiar nada y probamos el vidrio antes de entregarte el carro. También instalamos kits de vidrios eléctricos en carros con manivela.',
+  },
+  {
     question: '¿Atienden a domicilio?',
     answer:
       'Actualmente nuestros servicios se realizan exclusivamente en nuestro taller ubicado en el Barrio Caribe, Medellín (Cra. 64c #75a-15), donde contamos con la infraestructura y herramientas necesarias para garantizar un trabajo de alta calidad.',

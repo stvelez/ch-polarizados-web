@@ -53,7 +53,7 @@ const serviceSchema = {
     }
   },
   "areaServed": { "@type": "City", "name": "Medellín" },
-  "description": "Instalación de vidrios eléctricos, luces LED, diagnóstico eléctrico y accesorios automotrices en Medellín. Técnicos especializados con garantía incluida.",
+  "description": "Diagnóstico eléctrico, luces LED, reparación e instalación de vidrios eléctricos y accesorios automotrices en Medellín. Técnicos especializados con garantía incluida.",
 };
 
 const breadcrumbSchema = {
@@ -67,8 +67,8 @@ const breadcrumbSchema = {
 ---
 
 <Layout
-  title="Eléctrico Automotriz en Medellín | Vidrios Eléctricos y Luces LED | CH Polarizados"
-  description="Instalación de vidrios eléctricos, luces LED exploradoras, diagnóstico eléctrico y accesorios en Medellín. Técnicos especializados, garantía por escrito. ¡Cotiza gratis!"
+  title="Eléctrico Automotriz en Medellín | Diagnóstico, Luces LED y Vidrios | CH Polarizados"
+  description="Diagnóstico eléctrico, luces LED exploradoras, reparación de vidrios eléctricos y accesorios en Medellín. Técnicos especializados, garantía por escrito. ¡Cotiza gratis!"
   canonical="/electrico/"
   schema={[serviceSchema, breadcrumbSchema] as any}
 >
@@ -95,7 +95,7 @@ const breadcrumbSchema = {
     message="Hola, quiero cotizar un servicio eléctrico automotriz"
     ghost={{ label: 'Ver servicios', href: '#tipos' }}
     links={[
-      { label: 'Vidrios eléctricos', href: '#vidrios' },
+      { label: 'Vidrios eléctricos', href: '/vidrios-electricos/' },
       { label: 'Luces LED', href: '#luces' },
       { label: 'Diagnóstico', href: '#diagnostico' },
       { label: 'Accesorios', href: '#accesorios' },
@@ -117,7 +117,7 @@ const breadcrumbSchema = {
         id="vidrios"
         name="Vidrios Eléctricos"
         tag="Más solicitado"
-        description="Convierte las manivelas manuales de tu vehículo en vidrios eléctricos. Kit completo con motores para cada puerta, panel de botones y cableado profesional. Una de las mejoras más valoradas en vehículos básicos o de modelos anteriores."
+        description="Reparamos vidrios eléctricos que no suben, bajan lento o se cayeron (cremallera, motor, botón, módulo y fusibles) y convertimos las manivelas manuales en vidrios eléctricos con kit completo para 2 o 4 puertas."
         specs={[
           { label: 'Puertas', value: '2 o 4' },
           { label: 'Panel de botones', value: 'Incluido' },
@@ -125,6 +125,7 @@ const breadcrumbSchema = {
           { label: 'Garantía', value: '1 año' },
         ]}
         features={[
+          'Reparación de cremallera, motor, botón y módulo',
           'Motores de alta calidad para 2 o 4 puertas',
           'Panel de botones integrado en la puerta del conductor',
           'Botones individuales en cada puerta pasajero',
@@ -136,6 +137,14 @@ const breadcrumbSchema = {
         ctaLabel="Cotizar vidrios eléctricos"
         message="Hola, quiero cotizar vidrios eléctricos"
       />
+      <p class="mt-8 text-sm text-brand-muted">
+        ¿Tu vidrio no sube? Mira síntomas, piezas y cómo lo reparamos en
+        <a
+          href="/vidrios-electricos/"
+          class="text-white underline underline-offset-4 decoration-brand-red hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-sm"
+          >reparación de vidrios eléctricos</a
+        >.
+      </p>
     </div>
   </section>
 
