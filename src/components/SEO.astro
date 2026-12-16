@@ -18,7 +18,10 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://chpolarizados.com';
-const canonicalUrl = canonical ? `${siteUrl}${canonical}` : siteUrl + Astro.url.pathname;
+// Las páginas se sirven con barra final (/alarmas/); la canónica debe coincidir
+// con la URL servida y la del sitemap, o Google la trata como página alternativa.
+const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const canonicalUrl = siteUrl + withSlash(canonical ?? Astro.url.pathname);
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
 // Schema LocalBusiness base (siempre presente)

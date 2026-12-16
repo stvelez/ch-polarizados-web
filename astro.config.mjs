@@ -7,6 +7,9 @@ import cloudflare from "@astrojs/cloudflare";
 export default defineConfig({
   site: 'https://chpolarizados.com',
 
+  // Las URL públicas llevan barra final (así las sirve Cloudflare y así van en el sitemap).
+  trailingSlash: 'always',
+
   integrations: [
     tailwind(),
     sitemap(),

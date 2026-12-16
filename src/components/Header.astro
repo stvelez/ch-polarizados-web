@@ -7,27 +7,27 @@ const esHome = currentPath === '/';
 const servicios = [
   {
     label: 'Polarizado Nanocerámica y HD',
-    href: '/polarizados',
+    href: '/polarizados/',
     icon: 'M3 5h18v14H3zM3 9h18M8 5v14',
   },
   {
     label: 'Sonido para Carros',
-    href: '/sonido',
+    href: '/sonido/',
     icon: 'M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13',
   },
   {
     label: 'Alarmas y Bloqueo de Puertas',
-    href: '/alarmas',
+    href: '/alarmas/',
     icon: 'M6 11V8a6 6 0 0112 0v3M5 11h14v10H5zM12 15v2',
   },
   {
     label: 'Cámaras y Sensores',
-    href: '/camaras',
+    href: '/camaras/',
     icon: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z',
   },
   {
     label: 'Eléctrico Automotriz',
-    href: '/electrico',
+    href: '/electrico/',
     icon: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
   },
 ];
@@ -135,7 +135,7 @@ const linkActive = 'text-white bg-brand-red/20 ring-1 ring-inset ring-brand-red/
         </div>
 
         <a
-          href="/blog"
+          href="/blog/"
           class:list={[linkBase, currentPath.startsWith('/blog') ? linkActive : linkIdle]}
           aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}
         >
@@ -228,7 +228,7 @@ const linkActive = 'text-white bg-brand-red/20 ring-1 ring-inset ring-brand-red/
       }
 
       <a
-        href="/blog"
+        href="/blog/"
         class:list={[
           'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white',
           currentPath.startsWith('/blog')
