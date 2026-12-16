@@ -28,6 +28,7 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
+  "@id": `${siteUrl}/#negocio`,
   "name": "CH Polarizados",
   "image": `${siteUrl}/images/gallery/polarizado-nissan-frontier-01.jpg`,
   "url": siteUrl,
@@ -54,12 +55,11 @@ const localBusinessSchema = {
       "closes": "18:00"
     }
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "6",
-    "bestRating": "5"
-  },
+  "areaServed": [
+    { "@type": "City", "name": "Medellín" },
+    { "@type": "City", "name": "Bello" },
+    { "@type": "AdministrativeArea", "name": "Área Metropolitana del Valle de Aburrá" }
+  ],
   "sameAs": [
     "https://www.instagram.com/chpolarizados"
   ],

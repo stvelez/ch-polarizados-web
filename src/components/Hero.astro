@@ -13,7 +13,7 @@ interface Props {
 
 const {
   chapters = heroChapters,
-  eyebrow = 'CH Polarizados · Medellín',
+  eyebrow = 'CH Polarizados · Taller automotriz en Medellín',
   telefono = '573054001112',
 } = Astro.props;
 
@@ -54,7 +54,7 @@ const barras = Array.from({ length: 56 }, (_, i) => {
                 <source type="image/webp" srcset={heroSrcset(c.imagen, 'webp')} sizes="100vw" />
                 <img
                   src={`${c.imagen}-1600.webp`}
-                  alt=""
+                  alt={`${c.titulo} en CH Polarizados Medellín: ${c.subtitulo}`}
                   width="1600"
                   height="900"
                   sizes="100vw"
