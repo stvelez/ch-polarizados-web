@@ -8,7 +8,7 @@ export const generalFaqs: FAQItem[] = [
   {
     question: '¿Cuánto tiempo tarda el servicio de polarizado?',
     answer:
-      'El tiempo depende del tipo de vehículo y el número de vidrios. Un sedán estándar con polarizado completo tarda entre 2 y 4 horas. Camionetas y SUVs pueden tardar entre 3 y 5 horas. Siempre te informamos el tiempo estimado antes de comenzar.',
+      'El tiempo depende del tipo de vehículo y el número de vidrios. Un sedán estándar con polarizado completo tarda entre 2 y 3 horas. Camionetas y SUVs pueden tardar entre 3 y 5 horas. Siempre te informamos el tiempo estimado antes de comenzar.',
   },
   {
     question: '¿El polarizado es legal en Colombia?',
