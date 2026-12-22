@@ -35,7 +35,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'es-legal-polarizar-carro-colombia',
     title: '¿Es legal polarizar el carro en Colombia? Normativa 2026',
-    description: 'Todo lo que debes saber sobre la legalidad del polarizado en Colombia. Porcentajes permitidos por el Código Nacional de Tránsito y cómo evitar una multa.',
+    description: 'Porcentajes mínimos de luz por vidrio según el Ministerio de Transporte, multa y permiso para polarizar el carro en Colombia.',
     date: '2026-02-01',
     readTime: '4 min',
     category: 'Información',
