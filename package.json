@@ -9,6 +9,8 @@
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "deploy": "npm run build && wrangler deploy",
+    "lumi:on": "wrangler kv key put --binding FLAGS --remote lumi_enabled on",
+    "lumi:off": "wrangler kv key put --binding FLAGS --remote lumi_enabled off",
     "cf-typegen": "wrangler types",
     "prepare": "husky"
   },

@@ -10,6 +10,9 @@
     "global_fetch_strictly_public",
     "nodejs_compat"
   ],
+  "kv_namespaces": [
+    { "binding": "FLAGS", "id": "c15d382608ed459cb2745195f5750ae2" }
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": "dist"
