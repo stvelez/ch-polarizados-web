@@ -6,7 +6,7 @@ const soloDigitos = (n: string) => n.replace(/\D/g, '');
 
 export async function aplicarInterruptorLumi(): Promise<void> {
   try {
-    const r = await fetch('/api/flags.json/');
+    const r = await fetch('/api/flags.json');
     if (!r.ok) return;
     const { lumi } = (await r.json()) as { lumi?: boolean };
     if (lumi !== true) return;
