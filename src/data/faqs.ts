@@ -13,7 +13,7 @@ export const generalFaqs: FAQItem[] = [
   {
     question: '¿El polarizado es legal en Colombia?',
     answer:
-      'Sí, si cada vidrio deja pasar la luz mínima que exige el Ministerio de Transporte: 70% en el parabrisas y las puertas delanteras, 55% en los laterales traseros y más de 14% en los cuartos traseros y la quinta puerta. Con menos se necesita permiso de la Policía, que solo se da en casos especiales y para vidrios traseros. Te asesoramos para elegir el porcentaje correcto.',
+      'Sí, si cada vidrio deja pasar la luz mínima que exige el Ministerio de Transporte: 70% en el parabrisas y las puertas delanteras, 55% en los laterales traseros y más de 14% en los cuartos traseros y la quinta puerta. Con menos se necesita permiso de la Policía, que solo se da en casos especiales y para vidrios traseros. Las películas de 5% o 20% no cumplen en los vidrios delanteros ni en los laterales traseros.',
   },
   {
     question: '¿Qué garantía tienen los servicios?',
