@@ -1,6 +1,6 @@
 ---
 // Cabecera de página de servicio: misma familia que el hero de portada (foto/clip del servicio,
-// viñeta, luz roja de marca, título Unbounded ligero en mayúsculas), pero estática: un solo
+// viñeta, luz roja de marca, título Archivo ancha ligero en mayúsculas), pero estática: un solo
 // capítulo, sin carrusel. Asoma la sección siguiente al pie (100svh − peek).
 // Se sube bajo el header fijo con margen negativo (el Header deja un espaciador en páginas internas).
 import CtaWhatsApp from '@/components/CtaWhatsApp.astro';
@@ -284,7 +284,7 @@ const video = heroChapters.find((c) => c.id === servicio)?.video;
   }
   .svh-title {
     margin: 0;
-    font-family: 'Unbounded', Montserrat, system-ui, sans-serif;
+    font-family: 'Archivo Ancha', Montserrat, system-ui, sans-serif;
     font-weight: 300;
     text-transform: uppercase;
     font-size: clamp(1.55rem, 0.5rem + 4.2vw, 4.25rem);
