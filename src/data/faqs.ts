@@ -13,7 +13,7 @@ export const generalFaqs: FAQItem[] = [
   {
     question: '¿El polarizado es legal en Colombia?',
     answer:
-      'En Colombia el Código Nacional de Tránsito permite el uso de películas de control solar, pero hay restricciones de porcentaje de transmisión de luz (VLT). Las lunas delanteras deben permitir al menos el 70% de transmisión de luz. Para lunas traseras y laterales traseras hay más flexibilidad. Nosotros te asesoramos para elegir el porcentaje correcto y cumplir con la normativa vigente.',
+      'Sí, si cada vidrio deja pasar la luz mínima que exige el Ministerio de Transporte: 70% en el parabrisas y las puertas delanteras, 55% en los laterales traseros y más de 14% en los cuartos traseros y la quinta puerta. Con menos se necesita permiso de la Policía, que solo se da en casos especiales y para vidrios traseros. Las películas de 5% o 20% no cumplen en los vidrios delanteros ni en los laterales traseros.',
   },
   {
     question: '¿Qué garantía tienen los servicios?',

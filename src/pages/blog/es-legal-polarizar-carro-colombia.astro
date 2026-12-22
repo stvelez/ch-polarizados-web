@@ -5,9 +5,9 @@ const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "¿Es legal polarizar el carro en Colombia? Normativa 2026",
-  "description": "Todo lo que debes saber sobre la legalidad del polarizado en Colombia. Porcentajes permitidos por el Código Nacional de Tránsito y cómo evitar una multa.",
+  "description": "Porcentajes mínimos de luz por vidrio según el Ministerio de Transporte, multa y permiso para polarizar el carro en Colombia.",
   "datePublished": "2026-02-01",
-  "dateModified": "2026-03-28",
+  "dateModified": "2026-12-21",
   "author": { "@type": "Organization", "name": "CH Polarizados" },
   "publisher": {
     "@type": "Organization",
@@ -30,7 +30,7 @@ const breadcrumbSchema = {
 
 <BlogPost
   title="¿Es legal polarizar el carro en Colombia? | CH Polarizados"
-  description="¿Se puede polarizar el carro en Colombia sin multa? Conoce los porcentajes legales permitidos por el Código de Tránsito para vidrios delanteros y traseros en 2026."
+  description="¿Es legal polarizar el carro en Colombia? Porcentajes mínimos por vidrio según el Ministerio de Transporte, multa y permiso."
   canonical="/blog/es-legal-polarizar-carro-colombia/"
   schema={[articleSchema, breadcrumbSchema] as any}
   h1="¿Es legal polarizar el carro en Colombia? Normativa 2026"
@@ -38,9 +38,9 @@ const breadcrumbSchema = {
   category="Información"
   readTime="4 min"
   date="2026-02-01"
-  lead="Sí, polarizar el carro en Colombia es completamente legal, pero con condiciones específicas. El Código Nacional de Tránsito establece porcentajes mínimos de transmisión de luz para cada vidrio del vehículo. Si no los cumples, puedes recibir una multa."
+  lead="Sí, polarizar el carro en Colombia es completamente legal, pero con condiciones específicas. El Ministerio de Transporte exige que cada vidrio deje pasar un porcentaje mínimo de luz. Si no lo cumples, puedes recibir una multa."
   ctaTitle="¿Tienes dudas sobre qué polarizado aplica para tu vehículo?"
-  ctaDesc="Te asesoramos gratis y cumplimos con la normativa vigente."
+  ctaDesc="Te explicamos qué exige la norma para cada vidrio de tu carro."
   ctaMessage="Hola, quiero saber qué polarizado puedo instalar legalmente"
   ctaLabel="Consultar por WhatsApp"
   related={[
@@ -49,12 +49,12 @@ const breadcrumbSchema = {
   ]}
 >
   <div class="note">
-    <strong>Nota importante</strong>
-    En CH Polarizados siempre te asesoramos para cumplir con la normativa vigente. Nunca instalamos películas que incumplan los porcentajes legales sin informarte previamente.
+    <strong>Antes de elegir el tono</strong>
+    Las películas muy oscuras, como las de 5% o 20%, no cumplen el mínimo en los vidrios delanteros ni en los laterales traseros. Circular así sin permiso puede generar multa.
   </div>
 
   <h2>¿Qué dice la normativa colombiana sobre el polarizado?</h2>
-  <p>El Código Nacional de Tránsito (Ley 769 de 2002) y la normativa complementaria del Ministerio de Transporte permiten el uso de películas de control solar en vehículos automotores, pero establecen límites mínimos de transmisión de luz visible (VLT, por sus siglas en inglés).</p>
+  <p>Los porcentajes están en la Resolución 20223040045295 de 2022 del Ministerio de Transporte (artículos 8.7.1 a 8.7.5). Fija el mínimo de transmisión de luz visible (VLT, por sus siglas en inglés) que debe tener cada vidrio para circular sin permiso. El Código Nacional de Tránsito (Ley 769 de 2002) es el que establece la multa.</p>
   <p>El porcentaje VLT indica cuánta luz visible pasa a través del vidrio. Un VLT del 70% significa que el 70% de la luz pasa a través. Cuanto más oscuro el polarizado, menor el porcentaje VLT.</p>
 
   <h2>Porcentajes legales de VLT por vidrio</h2>
@@ -70,10 +70,10 @@ const breadcrumbSchema = {
       <tbody>
         {
           [
-            { vidrio: 'Parabrisas delantero', vlt: '≥ 70%', nota: 'El vidrio más regulado. Debe permitir al menos el 70% de transmisión de luz. Solo se pueden usar películas muy claras o transparentes.' },
-            { vidrio: 'Vidrios laterales delanteros (ventanas del conductor y copiloto)', vlt: '≥ 70%', nota: 'Igual que el parabrisas. Las ventanas delanteras tienen el mismo requisito mínimo de visibilidad.' },
-            { vidrio: 'Vidrios laterales traseros', vlt: '≥ 35%', nota: 'Aquí hay más flexibilidad. Se pueden instalar películas más oscuras sin problema, lo que permite más privacidad y mayor bloqueo de calor.' },
-            { vidrio: 'Luneta trasera (vidrio trasero)', vlt: '≥ 35%', nota: 'Mismo requisito que los laterales traseros. Es el vidrio donde se puede usar el polarizado más oscuro de forma legal.' },
+            { vidrio: 'Parabrisas delantero', vlt: '≥ 70%', nota: 'El vidrio más regulado. Solo admite películas muy claras o transparentes.' },
+            { vidrio: 'Vidrios laterales delanteros (ventanas del conductor y copiloto)', vlt: '≥ 70%', nota: 'Igual que el parabrisas.' },
+            { vidrio: 'Vidrios laterales traseros', vlt: '≥ 55%', nota: 'Aplica a vehículos con espejos retrovisores externos a ambos lados.' },
+            { vidrio: 'Cuartos traseros y quinta puerta', vlt: 'Más de 14%', nota: 'Aquí se permite el tono más oscuro, también con espejos a ambos lados.' },
           ].map(({ vidrio, vlt, nota }) => (
             <tr>
               <th scope="row">{vidrio}</th>
@@ -86,11 +86,15 @@ const breadcrumbSchema = {
     </table>
   </div>
 
-  <h2>¿Qué pasa si el polarizado no cumple la normativa?</h2>
-  <p>Si las autoridades de tránsito detectan que los vidrios delanteros de tu vehículo tienen un polarizado que no cumple el VLT mínimo, puedes recibir una orden de corrección y, en algunos casos, una multa.</p>
-  <p>Por eso es importante contratar el servicio con talleres especializados que te informen sobre los porcentajes y usen películas con las especificaciones correctas para cada vidrio.</p>
+  <p>La norma no menciona expresamente la luneta (vidrio trasero) de un sedán. Por precaución, recomendamos tratarla como los laterales traseros: mínimo 55%.</p>
 
-  <h2>¿En CH Polarizados cumplen la normativa?</h2>
-  <p>Siempre. Antes de instalar cualquier polarizado te explicamos qué porcentaje aplica para cada vidrio según la normativa vigente. Para los vidrios delanteros (parabrisas y ventanas delanteras) solo instalamos películas que cumplen el mínimo del 70% VLT.</p>
-  <p>Para los vidrios traseros tienes más opciones de oscuridad, y te ayudamos a elegir el tono que más te guste dentro de los porcentajes legales.</p>
+  <h2>¿Qué pasa si el polarizado no cumple la normativa?</h2>
+  <p>Conducir con vidrios que no cumplen, sin el permiso respectivo, es la infracción B.10: una multa de 8 salarios mínimos legales diarios vigentes (artículo 131 de la Ley 769 de 2002).</p>
+
+  <h2>¿Se puede pedir permiso para un polarizado más oscuro?</h2>
+  <p>Solo para los vidrios traseros. El permiso se pide a la Policía Nacional y se expide únicamente en casos especiales. En el parabrisas y las puertas delanteras no se puede bajar del mínimo (la norma fija 60% para vehículos blindados).</p>
+
+  <h2>¿Cómo saber si un tono cumple?</h2>
+  <p>El porcentaje se mide en el vidrio con la película puesta. El vidrio de fábrica también resta luz, así que el resultado queda por debajo del número que trae la película.</p>
+  <p>Antes de instalar, compara el tono que quieres con el mínimo de cada vidrio y pregúntanos las dudas.</p>
 </BlogPost>
