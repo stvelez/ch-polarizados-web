@@ -166,7 +166,8 @@ const sizes = '(min-width: 768px) 68vw, 100vw';
     });
 
     window.addEventListener('scroll', () => despertar(0.3), { passive: true });
-    new ResizeObserver(() => {
+    // También se observa el texto: al cargar la letra cambia de alto y el rollo debe reubicarse
+    const medidas = new ResizeObserver(() => {
       const nuevo = rango();
       if (nuevo.base !== r.base) {
         r = nuevo;
@@ -174,7 +175,9 @@ const sizes = '(min-width: 768px) 68vw, 100vw';
       }
       pelicula.medir();
       despertar(0.3);
-    }).observe(root);
+    });
+    medidas.observe(root);
+    medidas.observe(texto);
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible) despertar(0.5);
