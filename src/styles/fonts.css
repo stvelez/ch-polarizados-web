@@ -1,0 +1,10 @@
+/* Letra de títulos: Archivo en su ancho máximo, para acompañar el logo.
+   Con `font-stretch` fijo en 125% la familia sale siempre ancha, sin repetirlo en cada regla. */
+@font-face {
+  font-family: 'Archivo Ancha';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 125%;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+}

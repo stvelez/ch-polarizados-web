@@ -1,4 +1,4 @@
-export const BOT_WHATSAPP = '+573002637066';
+export const BOT_WHATSAPP = '+573001385747';
 export const SHOP_PHONE = '+573054001112';
 export const SHOP_PHONE_DISPLAY = '305 400 1112';
 

@@ -8,7 +8,7 @@ export const generalFaqs: FAQItem[] = [
   {
     question: '¿Cuánto tiempo tarda el servicio de polarizado?',
     answer:
-      'El tiempo depende del tipo de vehículo y el número de vidrios. Un sedan estándar con polarizado completo tarda entre 2 y 4 horas. Camionetas y SUVs pueden tardar entre 3 y 5 horas. Siempre te informamos el tiempo estimado antes de comenzar.',
+      'El tiempo depende del tipo de vehículo y el número de vidrios. Un sedán estándar con polarizado completo tarda entre 2 y 3 horas. Camionetas y SUVs pueden tardar entre 3 y 5 horas. Siempre te informamos el tiempo estimado antes de comenzar.',
   },
   {
     question: '¿El polarizado es legal en Colombia?',
@@ -18,7 +18,7 @@ export const generalFaqs: FAQItem[] = [
   {
     question: '¿Qué garantía tienen los servicios?',
     answer:
-      'Todos nuestros servicios incluyen garantía por escrito. El polarizado nanocerámica tiene garantía de 5 años contra burbujas, peeling y decoloración. El polarizado HD tiene garantía de 3 años. Los sistemas de audio tienen garantía de 1 año en instalación y la del fabricante en los equipos.',
+      'Todos nuestros servicios incluyen garantía por escrito. El polarizado nanocerámica tiene garantía de 5 años contra burbujas, peeling y decoloración. El polarizado HD tiene garantía de 3 años. Los sistemas de audio tienen garantía de 1 año en la instalación y la del fabricante en los equipos. Para otros productos o servicios, como la gama económica o los trabajos eléctricos, te confirmamos el plazo por escrito antes de empezar.',
   },
   {
     question: '¿Reparan vidrios eléctricos que no suben?',
@@ -86,7 +86,7 @@ export const sonidoFaqs: FAQItem[] = [
   {
     question: '¿Hacen instalaciones de sistemas eléctricos como vidrios eléctricos y radares?',
     answer:
-      'Sí. Ofrecemos instalación de kit de vidrios eléctricos, sensores de parqueo traseros y delanteros (radares), cámaras de reversa, alarmas y seguros centrales. Todos los servicios eléctricos incluyen garantía de instalación.',
+      'Sí. Ofrecemos instalación de kit de vidrios eléctricos, sensores de parqueo traseros y delanteros (radares), cámaras de reversa, alarmas y seguros centrales. Los servicios eléctricos incluyen garantía de instalación; te confirmamos el plazo por escrito.',
   },
   {
     question: '¿Puedo escuchar cómo sonaría el sistema antes de comprarlo?',

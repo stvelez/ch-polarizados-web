@@ -50,7 +50,7 @@ lo que falta en otro sitio (propuesta de valor del perfil empresarial).
 - Nombre: CH Polarizados. Logos en `docs/` (`logo.png`, `logo web.png`, `logo negro.png`).
 - Rojo de marca #C5002C sobre negro; es la identidad existente y se conserva.
 - Hero cinematográfico oscuro aprobado por el dueño como estándar visual del sitio.
-- Tipografía de títulos Unbounded ligera; Inter para texto y UI (revisada y mantenida).
+- Tipografía de títulos Archivo ancha y ligera (reemplaza a Unbounded por la forma de su E); Inter para texto y UI (revisada y mantenida).
 
 ## Evidence on Hand
 

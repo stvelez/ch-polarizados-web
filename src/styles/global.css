@@ -82,7 +82,7 @@ html.motion-ready:not(.motion-failsafe) [data-stagger] > * {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Título de sección: Unbounded ligero en mayúsculas, como el hero */
+  /* Título de sección: Archivo ancha ligero en mayúsculas, como el hero */
   .section-title {
     @apply font-display font-light uppercase text-white;
     font-size: clamp(2rem, 5vw, 4rem);

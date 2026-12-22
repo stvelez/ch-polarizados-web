@@ -2,7 +2,6 @@
 import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/Hero.astro';
 import StatsMarquee from '@/components/StatsMarquee.astro';
-import { heroChapters, heroSrcset } from '@/data/chapters';
 import Services from '@/components/Services.astro';
 import AsiTrabajamos from '@/components/AsiTrabajamos.astro';
 import Gallery from '@/components/Gallery.astro';
@@ -12,82 +11,6 @@ import MapSection from '@/components/MapSection.astro';
 import { testimonials } from '@/data/testimonials';
 import { galleryItems } from '@/data/gallery';
 import { generalFaqs } from '@/data/faqs';
-
-const services = [
-  {
-    title: 'Polarizado Nanocerámica',
-    description: 'La tecnología más avanzada en polarizado. Bloquea el 99% de rayos UV, rechaza hasta el 60% del calor y no interfiere con señales de GPS ni celular.',
-    href: '/polarizados/#nanoceramica',
-    icon: '🌟',
-    badge: 'Premium',
-    features: [
-      'Bloqueo UV 99%',
-      'Rechazo calor hasta 60%',
-      'Sin interferencia GPS/señal',
-      'Garantía 5 años',
-    ],
-  },
-  {
-    title: 'Polarizado HD',
-    description: 'Excelente relación calidad-precio. Protección UV completa, reducción de calor y acabado uniforme. Incluye película de seguridad compatible.',
-    href: '/polarizados/#hd',
-    icon: '🪟',
-    features: [
-      'Bloqueo UV 99%',
-      'Rechazo calor hasta 40%',
-      'Alta claridad visual',
-      'Compatible con película de seguridad',
-    ],
-  },
-  {
-    title: 'Sonido para Carros',
-    description: 'Diseñamos e instalamos sistemas de audio de alta calidad. Desde equipos básicos con Bluetooth hasta sistemas premium de alta fidelidad.',
-    href: '/sonido/',
-    icon: '🔊',
-    features: [
-      'Autoradios táctiles',
-      'Parlantes y subwoofers',
-      'Amplificadores y plantas',
-      'Instalación profesional',
-    ],
-  },
-  {
-    title: 'Alarmas y Bloqueo de Puertas',
-    description: 'Protege tu vehículo con sistemas de alarma y bloqueo centralizado instalados por técnicos especializados. Seguridad real desde el primer día.',
-    href: '/alarmas/',
-    icon: '🔒',
-    features: [
-      'Sistemas de alarma',
-      'Bloqueo centralizado de puertas',
-      'Seguros eléctricos',
-      'Compatible con cualquier vehículo',
-    ],
-  },
-  {
-    title: 'Cámaras y Sensores',
-    description: 'Instalación de cámaras de reversa, espejos DVR y sensores de parqueo para mayor seguridad al conducir y parquear tu vehículo.',
-    href: '/camaras/',
-    icon: '📷',
-    features: [
-      'Cámaras de reversa',
-      'Espejos con cámara DVR',
-      'Sensores de parqueo',
-      'Pantallas táctiles con cámara',
-    ],
-  },
-  {
-    title: 'Eléctrico Automotriz',
-    description: 'Instalación y reparación del sistema eléctrico de tu vehículo. Vidrios eléctricos, diagnóstico eléctrico y accesorios de iluminación.',
-    href: '/electrico/',
-    icon: '⚡',
-    features: [
-      'Reparación de vidrios eléctricos',
-      'Diagnóstico eléctrico',
-      'Luces LED y exploradoras',
-      'Accesorios de confort',
-    ],
-  },
-];
 
 // Schema para la página de inicio
 const homeSchema = {
@@ -105,28 +28,24 @@ const homeSchema = {
   canonical="/"
   schema={homeSchema}
 >
-  <!-- Preload del LCP: fondo del primer capítulo -->
+  <!-- Preload del LCP: foto del hero -->
   <link
     slot="head"
     rel="preload"
     as="image"
     type="image/avif"
-    imagesrcset={heroSrcset(heroChapters[0].imagen!, 'avif')}
-    imagesizes="100vw"
+    imagesrcset="/images/hero/taller-800.avif 800w, /images/hero/taller-1444.avif 1444w"
+    imagesizes="(min-width: 768px) 68vw, 100vw"
     fetchpriority="high"
   />
-  <!-- Hero: carrusel autónomo de 100svh (sin pin); la franja de cifras asoma al pie -->
+  <!-- Hero: rollo de película sobre foto real -->
   <Hero />
+
+  <!-- Servicios: justo después del hero, los seis a la vista -->
+  <Services />
 
   <!-- Cifras -->
   <StatsMarquee />
-
-  <!-- Servicios -->
-  <Services
-    title="Nuestros Servicios"
-    subtitle="Polarizado, sonido y eléctrico automotriz en un solo lugar"
-    services={services}
-  />
 
   <!-- Galería -->
   <Gallery

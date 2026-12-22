@@ -37,7 +37,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Unbounded', 'Montserrat', 'system-ui', 'sans-serif'],
+        display: ['Archivo Ancha', 'Montserrat', 'system-ui', 'sans-serif'],
         numeric: ['Montserrat', 'system-ui', 'sans-serif'],
       },
       transitionTimingFunction: {
